@@ -22,7 +22,7 @@
           <div v-reveal class="overflow-hidden aspect-[4/3] bg-bone hidden md:block">
             <img
               src="/images/dish-fusion-table.jpg"
-              alt="Platos para compartir en La Seda"
+              alt="Platos para compartir en La Seda Granollers"
               class="w-full h-full object-cover"
               loading="lazy"
             />

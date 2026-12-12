@@ -52,15 +52,38 @@
             </div>
           </div>
 
-          <div v-reveal class="text-[13px] leading-relaxed text-muted space-y-2 pt-2 border-t border-line">
-            <p class="pt-4">{{ copy.visit.amenities.map((a) => a.label).join(' · ') }}</p>
-            <p class="opacity-80">{{ copy.visit.payments.join(' · ') }}</p>
+          <div v-reveal class="space-y-6 pt-6 border-t border-line">
+            <div>
+              <p class="label text-muted mb-3.5">{{ copy.visit.amenitiesTitle }}</p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  v-for="am in copy.visit.amenities"
+                  :key="am.label"
+                  class="px-3 py-1.5 text-[12px] text-ink/80 bg-white/55 border border-line rounded-[2px]"
+                >
+                  {{ am.label }}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p class="label text-muted mb-3.5">{{ copy.visit.paymentsTitle }}</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="pm in copy.visit.payments"
+                  :key="pm"
+                  class="px-2.5 py-1 text-[11px] tracking-wide text-muted bg-bone/70 rounded-[2px]"
+                >
+                  {{ pm }}
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div v-reveal class="overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-bone">
+          <div v-reveal class="overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-bone border border-line rounded-[2px] shadow-[0_12px_36px_-20px_rgba(22,21,19,0.2)]">
             <iframe
               :src="info.mapsEmbedUrl"
-              class="w-full h-full border-0 grayscale contrast-[1.05] opacity-90"
+              class="w-full h-full border-0"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               title="La Seda Granollers"
@@ -70,7 +93,7 @@
 
         <!-- Form -->
         <div class="lg:col-span-5 lg:col-start-8 min-w-0">
-          <div class="lg:sticky lg:top-28">
+          <div class="lg:sticky lg:top-28 bg-white/60 border border-line rounded-[2px] p-7 sm:p-10">
             <h3 v-reveal class="font-display text-[32px] sm:text-[36px] leading-tight">{{ copy.visit.formTitle }}</h3>
             <p v-reveal class="mt-4 text-[14px] text-muted leading-relaxed">{{ copy.visit.formSubtitle }}</p>
 

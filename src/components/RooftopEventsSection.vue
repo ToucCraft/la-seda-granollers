@@ -2,13 +2,13 @@
   <section id="rooftop" class="bg-night text-paper">
     <div class="relative h-[68vh] min-h-[460px] overflow-hidden">
       <img
-        src="/images/rooftop-bar.jpg"
-        alt="Rooftop bar de La Seda al atardecer"
-        class="absolute inset-0 w-full h-full object-cover"
+        src="/images/granollers-porxada.jpg"
+        alt="La Porxada en el centro de Granollers"
+        class="absolute inset-0 w-full h-full object-cover object-center"
         loading="lazy"
       />
-      <div class="absolute inset-0 bg-night/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-night/25 via-transparent to-night"></div>
+      <div class="absolute inset-0 bg-night/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-night/30 via-night/20 to-night"></div>
 
       <div class="relative h-full container-x flex flex-col items-center justify-end text-center pb-14 sm:pb-16">
         <p v-reveal class="label text-white/65 mb-5">03 — {{ copy.rooftop.kicker }}</p>

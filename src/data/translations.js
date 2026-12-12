@@ -1,6 +1,6 @@
 export const RESTAURANT_INFO = {
   name: 'La Seda Granollers',
-  shortName: 'La Seda',
+  shortName: 'La Seda Granollers',
   address: 'Carrer de Joan Prim, 5-7',
   city: '08401 Granollers, Barcelona',
   country: 'Spain',
@@ -43,9 +43,9 @@ export const TRANSLATIONS = {
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
       openNow: 'Open now',
-      closedNow: 'Opens at 13:00 · 20:00',
-      title: 'Spanish soul, Asian precision.',
-      subtitle: 'Seasonal Iberian produce, Peruvian-Asian technique and long evenings on the rooftop. In the heart of Granollers.',
+      closedAt: 'Closed · Opens at {time}',
+      title: 'Between the Mediterranean and the East.',
+      subtitle: 'Seasonal Spanish and Asian cooking, craft cocktails, and long evenings on our terrace in central Granollers.',
       ctaPrimary: 'Reserve a Table',
       ctaSecondary: 'Explore the Menu',
       highlightFood: '5.0★ Guest Rating',
@@ -56,7 +56,7 @@ export const TRANSLATIONS = {
     story: {
       kicker: 'Culinary Philosophy',
       title: 'Mediterranean produce, cooked with the patience of the East.',
-      p1: 'In the heart of Granollers, La Seda pairs honest Spanish gastronomy and organic local harvests with bright Peruvian citrus, delicate Japanese cuts, and slow-simmered Asian glazes.',
+      p1: 'In the heart of Granollers, La Seda Granollers pairs honest Spanish gastronomy and organic local harvests with bright Peruvian citrus, delicate Japanese cuts, and slow-simmered Asian glazes.',
       p2: 'Whether joining us for a sunlit brunch, a refined lunch, or candlelit dinner topped with artisan desserts and cocktails, our attentive kitchen welcomes every dietary preference — from gluten-free plates to vibrant vegan and vegetarian creations.',
       pillars: [
         { title: 'Brunch & Midday', desc: 'Sunlit sharing plates, organic farm eggs, and seasonal Mediterranean-Asian bowls.', icon: 'fa-sun' },
@@ -72,7 +72,7 @@ export const TRANSLATIONS = {
       filterGF: 'Gluten-Free',
       filterV: 'Vegetarian',
       filterChef: "Chef's Pick",
-      takeawayNote: 'Craving La Seda at home? Order freshly prepared takeaway by calling us directly.',
+      takeawayNote: 'Craving La Seda Granollers at home? Order freshly prepared takeaway by calling us directly.',
       takeawayBtn: 'Call for Takeaway',
       categories: {
         starters: 'Starters & Tapas',
@@ -116,10 +116,10 @@ export const TRANSLATIONS = {
         { cat: 'grill', name: 'Chicken "Anticuchero" with Huancaína', desc: 'Char-skewered tender chicken in smoky anticucho glaze, creamy huancaína sauce, and rocoto honey.', tags: ['GF', 'CHEF'] },
         { cat: 'grill', name: 'Hand-Cut Classic Steak Tartare', desc: 'Finely knife-cut aged beef tenderloin seasoned tableside with capers, shallots, and toasted bread.', tags: ['CHEF'] },
         { cat: 'grill', name: 'Crispy Lime & Cilantro Chicken Strips', desc: 'Golden tender chicken strips marinated in fresh citrus juice and fragrant garden coriander.', tags: [] },
-        { cat: 'grill', name: 'La Seda Organic Beef Burger', desc: 'Artisan brioche bun, prime organic pasture beef patty, caramelized onion, and chef house sauce.', tags: [] },
+        { cat: 'grill', name: 'La Seda Granollers Organic Beef Burger', desc: 'Artisan brioche bun, prime organic pasture beef patty, caramelized onion, and chef house sauce.', tags: [] },
 
         { cat: 'cocktails', name: 'House Artisan Desserts', desc: 'Ask your server for today’s handcrafted pastries — crafted for sweet lovers with lighter & vegan options.', tags: ['V'] },
-        { cat: 'cocktails', name: 'La Seda Botanical Red-Berry Gin', desc: 'Chilled botanical gin over crystal ice with crushed red currants, hibiscus infusion, and garden basil.', tags: ['GF', 'CHEF'] },
+        { cat: 'cocktails', name: 'La Seda Granollers Botanical Red-Berry Gin', desc: 'Chilled botanical gin over crystal ice with crushed red currants, hibiscus infusion, and garden basil.', tags: ['GF', 'CHEF'] },
         { cat: 'cocktails', name: 'Yuzu, Ginger & Rosemary Spritz', desc: 'Bright Japanese citrus and fresh ginger balanced with sparkling Catalan cava.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Granollers Twilight Old Fashioned', desc: 'Small-batch bourbon gently smoked with cinnamon bark and orange zest.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Curated Catalan & Spanish Wine Cellar', desc: 'Carefully chosen whites, rosés, and reds from Penedès, Priorat, Rioja, and Ribera del Duero.', tags: ['GF', 'V'] },
@@ -163,7 +163,7 @@ export const TRANSLATIONS = {
       hoursTitle: 'Opening Hours',
       hours: [
         { days: 'Monday – Thursday', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
-        { days: 'Friday – Saturday', slots: ['13:00 – 00:00 (All Day)'] },
+        { days: 'Friday – Saturday', slots: ['13:00 – 00:00'] },
         { days: 'Sunday', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
       ],
       amenitiesTitle: 'Comfort & Amenities',
@@ -225,9 +225,9 @@ export const TRANSLATIONS = {
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
       openNow: 'Abierto ahora',
-      closedNow: 'Abrimos a las 13:00 · 20:00',
-      title: 'Alma española, precisión asiática.',
-      subtitle: 'Producto ibérico de temporada, técnica asiático-peruana y largas noches en la azotea. En el corazón de Granollers.',
+      closedAt: 'Cerrado · Abrimos a las {time}',
+      title: 'Entre el Mediterráneo y Oriente.',
+      subtitle: 'Cocina española y asiática de temporada, cócteles y noches en nuestra terraza en el centro de Granollers.',
       ctaPrimary: 'Reservar Mesa',
       ctaSecondary: 'Ver la Carta',
       highlightFood: 'Valoración 5.0★',
@@ -238,7 +238,7 @@ export const TRANSLATIONS = {
     story: {
       kicker: 'Nuestra Esencia',
       title: 'Producto mediterráneo, cocinado con la paciencia de Oriente.',
-      p1: 'En pleno centro de Granollers, La Seda fusiona la gastronomía española honesta y los ingredientes ecológicos de cercanía con cítricos peruanos, cortes japoneses y brasas aromáticas.',
+      p1: 'En pleno centro de Granollers, La Seda Granollers fusiona la gastronomía española honesta y los ingredientes ecológicos de cercanía con cítricos peruanos, cortes japoneses y brasas aromáticas.',
       p2: 'Ven a disfrutar de un brunch luminoso, un almuerzo relajado o una cena con buena música y cócteles artesanales. Cuidamos tus necesidades dietéticas con una cuidada selección sin gluten, vegana y vegetariana.',
       pillars: [
         { title: 'Brunch y Mediodía', desc: 'Platos para compartir, huevos ecológicos de gallinas felices y recetas frescas.', icon: 'fa-sun' },
@@ -254,7 +254,7 @@ export const TRANSLATIONS = {
       filterGF: 'Sin Gluten',
       filterV: 'Vegetariano',
       filterChef: 'Recomendado',
-      takeawayNote: '¿Prefieres disfrutar de La Seda en casa? Pide tu comida para llevar llamando directamente.',
+      takeawayNote: '¿Prefieres disfrutar de La Seda Granollers en casa? Pide tu comida para llevar llamando directamente.',
       takeawayBtn: 'Pedir Takeaway',
       categories: {
         starters: 'Entrantes y Tapas',
@@ -298,10 +298,10 @@ export const TRANSLATIONS = {
         { cat: 'grill', name: 'Pollo "Anticuchero" con Huancaína y Miel de Rocoto', desc: 'Pollo braseado estilo anticucho acompañado de salsa huancaína y toque dulce picante de rocoto.', tags: ['GF', 'CHEF'] },
         { cat: 'grill', name: 'Steak Tartar Cortado a Cuchillo', desc: 'Solomillo de ternera aliñado al momento con alcaparras, chalota, mostaza y tostas.', tags: ['CHEF'] },
         { cat: 'grill', name: 'Tiras de Pollo Crujientes con Lima y Cilantro', desc: 'Crujientes tiras marinadas en lima fresca y cilantro de huerta.', tags: [] },
-        { cat: 'grill', name: 'Hamburguesa de Ternera Ecológica La Seda', desc: 'Carne de ternera ecológica a la plancha en pan brioche artesanal y salsa secreta.', tags: [] },
+        { cat: 'grill', name: 'Hamburguesa de Ternera Ecológica La Seda Granollers', desc: 'Carne de ternera ecológica a la plancha en pan brioche artesanal y salsa secreta.', tags: [] },
 
         { cat: 'cocktails', name: 'Postres Artesanos de la Casa', desc: 'Pregunta a nuestro equipo por los postres dulces del día y nuestras opciones más ligeras.', tags: ['V'] },
-        { cat: 'cocktails', name: 'Cóctel Botánico La Seda (Frutos Rojos)', desc: 'Ginebra botánica sobre hielo cristalino, frutos rojos frescos, hibisco y albahaca.', tags: ['GF', 'CHEF'] },
+        { cat: 'cocktails', name: 'Cóctel Botánico La Seda Granollers (Frutos Rojos)', desc: 'Ginebra botánica sobre hielo cristalino, frutos rojos frescos, hibisco y albahaca.', tags: ['GF', 'CHEF'] },
         { cat: 'cocktails', name: 'Spritz de Yuzu, Jengibre y Romero', desc: 'Cítricos japoneses y jengibre fresco equilibrados con cava catalán brut nature.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Twilight Old Fashioned', desc: 'Bourbon seleccionado aromatizado con canela tostada y piel de naranja mediterránea.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Bodega de Vinos y Cavas', desc: 'Selección de blancos, rosados y tintos de Penedès, Priorat, Rioja y Ribera del Duero.', tags: ['GF', 'V'] },
@@ -345,7 +345,7 @@ export const TRANSLATIONS = {
       hoursTitle: 'Horario de Apertura',
       hours: [
         { days: 'Lunes a Jueves', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
-        { days: 'Viernes y Sábado', slots: ['13:00 – 00:00 (Horario continuo)'] },
+        { days: 'Viernes y Sábado', slots: ['13:00 – 00:00'] },
         { days: 'Domingo', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
       ],
       amenitiesTitle: 'Servicios del Restaurante',
@@ -407,9 +407,9 @@ export const TRANSLATIONS = {
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
       openNow: 'Obert ara',
-      closedNow: 'Obrim a les 13:00 · 20:00',
-      title: 'Ànima espanyola, precisió asiàtica.',
-      subtitle: 'Producte ibèric de temporada, tècnica asiàtico-peruana i llargues nits al terrat. Al cor de Granollers.',
+      closedAt: 'Tancat · Obrim a les {time}',
+      title: 'Entre el Mediterrani i Orient.',
+      subtitle: 'Cuina espanyola i asiàtica de temporada, còctels i nits a la nostra terrassa al centre de Granollers.',
       ctaPrimary: 'Reservar Taula',
       ctaSecondary: 'Explorar la Carta',
       highlightFood: 'Valoració 5.0★',
@@ -420,7 +420,7 @@ export const TRANSLATIONS = {
     story: {
       kicker: 'La Nostra Essència',
       title: 'Producte mediterrani, cuinat amb la paciència d’Orient.',
-      p1: 'Al cor de Granollers, La Seda uneix la gastronomia espanyola honesta i els productes ecològics de proximitat amb cítrics peruans, talls japonesos i brases aromàtiques.',
+      p1: 'Al cor de Granollers, La Seda Granollers uneix la gastronomia espanyola honesta i els productes ecològics de proximitat amb cítrics peruans, talls japonesos i brases aromàtiques.',
       p2: 'Vine a gaudir d’un brunch lluminós, un dinar tranquil o un sopar amb bona música i còctels d’autor. Cuidem les teves necessitats dietètiques amb opcions sense gluten, veganes i vegetarianes.',
       pillars: [
         { title: 'Brunch i Migdia', desc: 'Plats per compartir, ous ecològics de gallines felices i bols de temporada.', icon: 'fa-sun' },
@@ -436,7 +436,7 @@ export const TRANSLATIONS = {
       filterGF: 'Sense Gluten',
       filterV: 'Vegetarià',
       filterChef: 'Recomanat',
-      takeawayNote: 'Vols gaudir de La Seda a casa? Fes la teva comanda per emportar trucant directament.',
+      takeawayNote: 'Vols gaudir de La Seda Granollers a casa? Fes la teva comanda per emportar trucant directament.',
       takeawayBtn: 'Demanar Takeaway',
       categories: {
         starters: 'Entrants i Tapes',
@@ -480,10 +480,10 @@ export const TRANSLATIONS = {
         { cat: 'grill', name: 'Pollastre "Anticuchero" amb Huancaína i Mel de Rocoto', desc: 'Pollastre a la brasa estil anticucho amb salsa huancaína i toc de mel de rocoto.', tags: ['GF', 'CHEF'] },
         { cat: 'grill', name: 'Steak Tartar Tallat a Ganivet', desc: 'Filet de vedella madurat preparat al moment amb tàperes, escalunya i torrades.', tags: ['CHEF'] },
         { cat: 'grill', name: 'Tires de Pollastre Cruixents amb Llima i Coriandre', desc: 'Tires cruixents marinades amb llima fresca i coriandre aromàtic.', tags: [] },
-        { cat: 'grill', name: 'Hamburguesa de Vedella Ecològica La Seda', desc: 'Vedella ecològica en brioix artesanal, ceba caramel·litzada i salsa de la casa.', tags: [] },
+        { cat: 'grill', name: 'Hamburguesa de Vedella Ecològica La Seda Granollers', desc: 'Vedella ecològica en brioix artesanal, ceba caramel·litzada i salsa de la casa.', tags: [] },
 
         { cat: 'cocktails', name: 'Postres Artesans de la Casa', desc: 'Pregunta al nostre equip pels postres del dia, amb opcions més lleugeres i veganes.', tags: ['V'] },
-        { cat: 'cocktails', name: 'Còctel Botànic La Seda (Fruits Vermells)', desc: 'Ginebra botànica amb gel cristal·lí, groselles vermelles, hibisc i alfàbrega fresca.', tags: ['GF', 'CHEF'] },
+        { cat: 'cocktails', name: 'Còctel Botànic La Seda Granollers (Fruits Vermells)', desc: 'Ginebra botànica amb gel cristal·lí, groselles vermelles, hibisc i alfàbrega fresca.', tags: ['GF', 'CHEF'] },
         { cat: 'cocktails', name: 'Spritz de Yuzu, Gingebre i Romaní', desc: 'Cítrics japonesos i gingebre fresc equilibrats amb cava català brut nature.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Granollers Twilight Old Fashioned', desc: 'Bourbon seleccionat aromatitzat amb canyella i pell de taronja mediterrània.', tags: ['GF', 'V'] },
         { cat: 'cocktails', name: 'Celler de Vins i Caves', desc: 'Selecció de vins blancs, rosats i negres del Penedès, Priorat, Rioja i Ribera.', tags: ['GF', 'V'] },
@@ -527,7 +527,7 @@ export const TRANSLATIONS = {
       hoursTitle: 'Horari d’Obertura',
       hours: [
         { days: 'Dilluns a Dijous', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
-        { days: 'Divendres i Dissabte', slots: ['13:00 – 00:00 (Horari continu)'] },
+        { days: 'Divendres i Dissabte', slots: ['13:00 – 00:00'] },
         { days: 'Diumenge', slots: ['13:00 – 16:00', '20:00 – 00:00'] },
       ],
       amenitiesTitle: 'Serveis i Comoditats',

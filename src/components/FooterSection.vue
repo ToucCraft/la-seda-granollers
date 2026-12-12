@@ -1,8 +1,8 @@
 <template>
   <footer class="bg-night text-paper/70">
     <div class="container-x pt-20 sm:pt-24 pb-10">
-      <div class="text-center font-display font-light text-paper text-[56px] sm:text-[108px] lg:text-[148px] leading-[0.9] tracking-tight">
-        La Seda
+      <div class="text-center font-display font-light text-paper text-[40px] sm:text-[76px] lg:text-[108px] leading-[0.95] tracking-tight text-balance">
+        La Seda Granollers
       </div>
 
       <div class="mt-14 sm:mt-16 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 text-[13px] text-center sm:text-left">

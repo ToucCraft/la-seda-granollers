@@ -3,7 +3,7 @@
     <img
       src="/images/hero-interior.webp"
       alt="Interior y barra de La Seda Granollers"
-      class="absolute inset-0 w-full h-full object-cover object-[68%_35%] hero-zoom"
+      class="absolute inset-0 w-full h-full object-cover object-[76%_30%] sm:object-[68%_35%] hero-zoom"
       fetchpriority="high"
     />
     <div class="absolute inset-0 bg-night/55"></div>
@@ -44,22 +44,32 @@
     <!-- Bottom status -->
     <div class="absolute inset-x-0 bottom-0">
       <div class="container-x pb-6 sm:pb-8 flex items-center justify-center gap-3 label text-white/60">
-        <span class="w-1.5 h-1.5 rounded-full" :class="isOpenNow ? 'bg-emerald-400' : 'bg-white/40'"></span>
-        <span>{{ isOpenNow ? copy.hero.openNow : copy.hero.closedNow }}</span>
+        <span class="w-1.5 h-1.5 rounded-full" :class="schedule.isOpen ? 'bg-emerald-400' : 'bg-white/40'"></span>
+        <span>{{ statusText }}</span>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
-defineProps({
+const props = defineProps({
   copy: { type: Object, required: true },
 });
 defineEmits(['open-reserve']);
 
-const isOpenNow = computed(() => {
+const now = ref(new Date());
+let timer;
+
+onMounted(() => {
+  timer = setInterval(() => {
+    now.value = new Date();
+  }, 60_000);
+});
+onUnmounted(() => clearInterval(timer));
+
+const schedule = computed(() => {
   try {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Madrid',
@@ -67,16 +77,33 @@ const isOpenNow = computed(() => {
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
-    }).formatToParts(new Date());
+    }).formatToParts(now.value);
     const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+    const hour = parseInt(map.hour, 10) % 24;
+    const mins = hour * 60 + parseInt(map.minute, 10);
     const day = map.weekday;
+
+    // Fri–Sat: 13:00–00:00 continuous
     if (day === 'Fri' || day === 'Sat') {
-      return mins >= 13 * 60 && mins < 24 * 60;
+      if (mins >= 13 * 60) return { isOpen: true, nextOpen: null };
+      return { isOpen: false, nextOpen: '13:00' };
     }
-    return (mins >= 13 * 60 && mins < 16 * 60) || (mins >= 20 * 60 && mins < 24 * 60);
+
+    // Mon–Thu & Sun: 13:00–16:00, 20:00–00:00
+    if ((mins >= 13 * 60 && mins < 16 * 60) || mins >= 20 * 60) {
+      return { isOpen: true, nextOpen: null };
+    }
+    if (mins < 13 * 60) {
+      return { isOpen: false, nextOpen: '13:00' };
+    }
+    return { isOpen: false, nextOpen: '20:00' };
   } catch {
-    return true;
+    return { isOpen: true, nextOpen: null };
   }
+});
+
+const statusText = computed(() => {
+  if (schedule.value.isOpen) return props.copy.hero.openNow;
+  return props.copy.hero.closedAt.replace('{time}', schedule.value.nextOpen);
 });
 </script>
