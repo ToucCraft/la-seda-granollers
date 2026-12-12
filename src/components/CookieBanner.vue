@@ -5,18 +5,26 @@
       role="dialog"
       aria-live="polite"
       :aria-label="t.title"
-      class="fixed z-[60] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px] bg-paper text-ink border border-line shadow-[0_20px_60px_-20px_rgba(22,21,19,0.35)]"
+      class="fixed z-[60] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px] bg-[#F6F4EF] text-[#161412] border border-[#161412]/15 rounded-none"
     >
       <div class="p-6 sm:p-7">
-        <p class="label text-muted mb-3">{{ t.title }}</p>
-        <p class="text-[13px] leading-relaxed text-ink/80">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-3">{{ t.title }}</p>
+        <p class="text-[13px] font-light leading-relaxed text-[#161412]/80">
           {{ t.text }}
         </p>
         <div class="mt-6 flex items-center justify-between gap-4">
-          <button type="button" class="label link-line text-muted hover:text-ink transition-colors cursor-pointer" @click="decide('essential')">
+          <button
+            type="button"
+            class="text-[11px] uppercase tracking-[0.2em] text-[#6B645C] hover:text-[#161412] border-b border-transparent hover:border-[#161412]/40 pb-0.5 transition-colors cursor-pointer"
+            @click="decide('essential')"
+          >
             {{ t.essential }}
           </button>
-          <button type="button" class="label bg-ink text-paper px-6 py-3 hover:bg-rust transition-colors cursor-pointer" @click="decide('all')">
+          <button
+            type="button"
+            class="text-[11px] uppercase tracking-[0.22em] bg-[#161412] text-[#F6F4EF] px-6 py-3 hover:bg-[#7C4A33] rounded-none transition-colors cursor-pointer"
+            @click="decide('all')"
+          >
             {{ t.accept }}
           </button>
         </div>

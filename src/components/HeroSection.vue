@@ -1,109 +1,69 @@
 <template>
-  <section id="top" class="relative h-[100svh] min-h-[600px] overflow-hidden bg-night text-white">
+  <section
+    id="top"
+    class="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-end bg-[#12110F] text-[#F6F4EF] overflow-hidden"
+  >
     <img
-      src="/images/hero-interior.webp"
-      alt="Interior y barra de La Seda Granollers"
-      class="absolute inset-0 w-full h-full object-cover object-[76%_30%] sm:object-[68%_35%] hero-zoom"
-      fetchpriority="high"
+      src="/images/hero-dining.jpg"
+      alt="La Seda Granollers dining room"
+      class="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div class="absolute inset-0 bg-night/55"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(18,19,17,0.15)_0%,rgba(18,19,17,0.65)_100%)]"></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#12110F]/45 via-[#12110F]/25 to-[#12110F]/80 pointer-events-none"
+    ></div>
 
-    <div class="relative h-full container-x flex flex-col items-center justify-center text-center">
-      <h1
-        data-tc-editable="hero_title"
-        v-reveal
-        class="font-display font-light text-[42px] leading-[1.08] sm:text-[64px] lg:text-[80px] xl:text-[90px] max-w-6xl"
-      >
-        {{ copy.hero.title }}
-      </h1>
-
-      <span v-reveal="100" class="block w-12 h-px bg-white/40 my-7 sm:my-9"></span>
-
+    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-6 sm:px-12 pb-14 sm:pb-20 pt-36 fade-in">
       <p
-        data-tc-editable="hero_subtitle"
-        v-reveal="150"
-        class="text-[15px] sm:text-[17px] text-white/80 leading-relaxed max-w-2xl font-light"
+        data-tc-editable="hero_eyebrow"
+        class="text-[11px] uppercase tracking-[0.26em] text-[#F6F4EF]/75 mb-5 font-normal"
       >
-        {{ copy.hero.subtitle }}
+        {{ copy.hero.eyebrow }}
       </p>
 
-      <div v-reveal="250" class="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
-        <button
-          type="button"
-          data-tc-editable="hero_cta"
-          @click="$emit('open-reserve')"
-          class="btn-light min-w-[220px]"
-        >
-          {{ copy.hero.ctaPrimary }}
-        </button>
-        <a href="#menu" class="label link-line text-white/90">{{ copy.hero.ctaSecondary }}</a>
-      </div>
-    </div>
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div class="lg:col-span-7">
+          <h1
+            data-tc-editable="hero_title"
+            class="font-serif font-light text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.03] tracking-[-0.015em] text-[#F6F4EF]"
+          >
+            {{ copy.hero.title }}
+          </h1>
+        </div>
 
-    <!-- Bottom status -->
-    <div class="absolute inset-x-0 bottom-0">
-      <div class="container-x pb-6 sm:pb-8 flex items-center justify-center gap-3 label text-white/60">
-        <span class="w-1.5 h-1.5 rounded-full" :class="schedule.isOpen ? 'bg-emerald-400' : 'bg-white/40'"></span>
-        <span>{{ statusText }}</span>
+        <div class="lg:col-span-5 lg:pb-2 space-y-7">
+          <p
+            data-tc-editable="hero_subtitle"
+            class="text-sm sm:text-[15px] font-light text-[#F6F4EF]/80 leading-relaxed max-w-md"
+          >
+            {{ copy.hero.subtitle }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-7">
+            <button
+              type="button"
+              data-tc-editable="hero_cta"
+              @click="$emit('open-reserve')"
+              class="bg-[#F6F4EF] text-[#161412] hover:bg-white px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] rounded-none transition-colors cursor-pointer"
+            >
+              {{ copy.hero.ctaPrimary }}
+            </button>
+            <a
+              href="#menu"
+              class="text-[11px] uppercase tracking-[0.22em] text-[#F6F4EF] border-b border-[#F6F4EF]/45 hover:border-[#F6F4EF] pb-1.5 transition-colors"
+            >
+              {{ copy.hero.ctaSecondary }}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
-
-const props = defineProps({
+defineProps({
   copy: { type: Object, required: true },
 });
+
 defineEmits(['open-reserve']);
-
-const now = ref(new Date());
-let timer;
-
-onMounted(() => {
-  timer = setInterval(() => {
-    now.value = new Date();
-  }, 60_000);
-});
-onUnmounted(() => clearInterval(timer));
-
-const schedule = computed(() => {
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Madrid',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).formatToParts(now.value);
-    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const hour = parseInt(map.hour, 10) % 24;
-    const mins = hour * 60 + parseInt(map.minute, 10);
-    const day = map.weekday;
-
-    // Fri–Sat: 13:00–00:00 continuous
-    if (day === 'Fri' || day === 'Sat') {
-      if (mins >= 13 * 60) return { isOpen: true, nextOpen: null };
-      return { isOpen: false, nextOpen: '13:00' };
-    }
-
-    // Mon–Thu & Sun: 13:00–16:00, 20:00–00:00
-    if ((mins >= 13 * 60 && mins < 16 * 60) || mins >= 20 * 60) {
-      return { isOpen: true, nextOpen: null };
-    }
-    if (mins < 13 * 60) {
-      return { isOpen: false, nextOpen: '13:00' };
-    }
-    return { isOpen: false, nextOpen: '20:00' };
-  } catch {
-    return { isOpen: true, nextOpen: null };
-  }
-});
-
-const statusText = computed(() => {
-  if (schedule.value.isOpen) return props.copy.hero.openNow;
-  return props.copy.hero.closedAt.replace('{time}', schedule.value.nextOpen);
-});
 </script>

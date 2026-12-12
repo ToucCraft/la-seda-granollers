@@ -1,14 +1,14 @@
 {
   "business_name": "La Seda Granollers",
-  "font": "DM Sans",
-  "heading_font": "Playfair Display",
+  "font": "Inter",
+  "heading_font": "Cormorant Garamond",
   "palette": {
-    "primary": "#B85D3B",
-    "secondary": "#8C3F23",
-    "background": "#F8F4EE",
-    "surface": "#FFFFFF",
-    "text": "#171412",
-    "accent": "#C99449"
+    "primary": "#161412",
+    "secondary": "#7C4A33",
+    "background": "#F6F4EF",
+    "surface": "#EDEAE2",
+    "text": "#161412",
+    "accent": "#7C4A33"
   },
   "cookie_banner": false,
   "editable_slots": [

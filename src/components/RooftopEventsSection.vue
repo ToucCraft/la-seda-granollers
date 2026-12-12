@@ -1,60 +1,72 @@
 <template>
-  <section id="rooftop" class="bg-night text-paper">
-    <div class="relative h-[68vh] min-h-[460px] overflow-hidden">
-      <img
-        src="/images/granollers-porxada.jpg"
-        alt="La Porxada en el centro de Granollers"
-        class="absolute inset-0 w-full h-full object-cover object-center"
-        loading="lazy"
-      />
-      <div class="absolute inset-0 bg-night/45"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-night/30 via-night/20 to-night"></div>
+  <section id="rooftop" class="py-24 sm:py-36 px-6 sm:px-12 bg-[#12110F] text-[#F6F4EF]">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="grid lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-20">
+        <div class="lg:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#F6F4EF]/55">
+            03 — {{ copy.rooftop.kicker }}
+          </p>
+          <h2
+            data-tc-editable="rooftop_title"
+            class="font-serif font-light text-4xl sm:text-5xl leading-[1.06] text-[#F6F4EF] mt-3"
+          >
+            {{ copy.rooftop.title }}
+          </h2>
+        </div>
 
-      <div class="relative h-full container-x flex flex-col items-center justify-end text-center pb-14 sm:pb-16">
-        <p v-reveal class="label text-white/65 mb-5">03 — {{ copy.rooftop.kicker }}</p>
-        <h2
-          data-tc-editable="rooftop_title"
-          v-reveal="80"
-          class="font-display font-light text-[40px] leading-[1.02] sm:text-[64px] lg:text-[80px] max-w-4xl text-balance"
-        >
-          {{ copy.rooftop.title }}
-        </h2>
-      </div>
-    </div>
-
-    <div class="container-x py-20 sm:py-28">
-      <div class="max-w-2xl mx-auto text-center">
-        <p data-tc-editable="rooftop_text" v-reveal class="text-[15px] sm:text-[16px] leading-[1.85] text-paper/70 text-balance">
-          {{ copy.rooftop.desc }}
-        </p>
-        <div v-reveal="100" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8">
-          <button type="button" @click="$emit('open-reserve')" class="btn-light min-w-[220px]">
-            {{ copy.rooftop.reserveBtn }}
-          </button>
-          <a href="#contact" class="label link-line text-paper/85">{{ copy.rooftop.inquireBtn }}</a>
+        <div class="lg:col-span-5">
+          <p
+            data-tc-editable="rooftop_text"
+            class="text-[14.5px] font-light text-[#F6F4EF]/75 leading-[1.8]"
+          >
+            {{ copy.rooftop.desc }}
+          </p>
         </div>
       </div>
 
-      <div class="mt-20 sm:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 text-center">
-        <div
-          v-for="(card, i) in copy.rooftop.cards"
-          :key="card.title"
-          v-reveal="i * 120"
-          class="pt-8 border-t border-white/15"
-        >
-          <p class="label text-paper/45 mb-4">0{{ i + 1 }}</p>
-          <h3 class="font-display text-[26px] lg:text-[28px] leading-tight">{{ card.title }}</h3>
-          <p class="mt-3 text-[14px] leading-relaxed text-paper/60 max-w-xs mx-auto">{{ card.desc }}</p>
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-8">
+          <img
+            src="/images/rooftop-bar.jpg"
+            alt="La Seda Granollers rooftop terrace at dusk"
+            class="w-full aspect-[16/10] object-cover bg-[#1B1917] rounded-none"
+          />
         </div>
-      </div>
 
-      <div v-reveal class="mt-20 sm:mt-24 overflow-hidden aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-        <img
-          src="/images/dessert-craft.jpg"
-          alt="Postre artesanal y cóctel"
-          class="w-full h-full object-cover"
-          loading="lazy"
-        />
+        <div class="lg:col-span-4 space-y-10">
+          <img
+            src="/images/dessert-craft.jpg"
+            alt="Artisan dessert and evening cocktail"
+            class="w-full aspect-[4/3] object-cover bg-[#1B1917] rounded-none"
+          />
+
+          <div class="divide-y divide-[#F6F4EF]/12 border-t border-b border-[#F6F4EF]/12">
+            <div v-for="card in copy.rooftop.cards" :key="card.title" class="py-4">
+              <h3 class="font-serif text-xl font-normal text-[#F6F4EF]">
+                {{ card.title }}
+              </h3>
+              <p class="text-[13px] font-light text-[#F6F4EF]/65 mt-1 leading-relaxed">
+                {{ card.desc }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 pt-2">
+            <button
+              type="button"
+              @click="$emit('open-reserve')"
+              class="border border-[#F6F4EF]/70 hover:bg-[#F6F4EF] hover:text-[#12110F] px-6 py-3 text-[11px] uppercase tracking-[0.22em] rounded-none transition-colors cursor-pointer"
+            >
+              {{ copy.rooftop.reserveBtn }}
+            </button>
+            <a
+              href="#visit"
+              class="text-[11px] uppercase tracking-[0.22em] text-[#F6F4EF]/80 border-b border-[#F6F4EF]/35 hover:border-[#F6F4EF] pb-1 transition-colors"
+            >
+              {{ copy.rooftop.inquireBtn }}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -64,5 +76,6 @@
 defineProps({
   copy: { type: Object, required: true },
 });
+
 defineEmits(['open-reserve']);
 </script>

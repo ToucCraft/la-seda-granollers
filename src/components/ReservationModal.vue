@@ -1,56 +1,69 @@
 <template>
-  <Transition name="fade">
-    <div
-      v-if="open"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/60 backdrop-blur-sm"
-      @click.self="$emit('close')"
-    >
-      <div class="bg-paper w-full max-w-2xl flex flex-col max-h-[92vh]">
-        <div class="px-8 pt-8 pb-6 flex items-start justify-between gap-6 border-b border-line">
-          <div>
-            <h3 class="font-display text-[34px] leading-none">{{ copy.modal.title }}</h3>
-            <p class="mt-3 text-[13px] text-muted">{{ copy.modal.subtitle }}</p>
-          </div>
-          <button
-            type="button"
-            @click="$emit('close')"
-            class="label cursor-pointer pt-1"
-            :aria-label="copy.modal.close"
+  <div
+    v-if="open"
+    @click.self="$emit('close')"
+    class="fixed inset-0 z-50 bg-[#12110F]/75 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="bg-[#F6F4EF] border border-[#161412]/15 w-full max-w-3xl rounded-none overflow-hidden">
+      <div class="px-6 py-5 border-b border-[#161412]/12 flex items-center justify-between gap-4">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-light text-[#161412]">
+            {{ copy.modal.title }}
+          </h3>
+          <p class="text-xs font-light text-[#6B645C] mt-0.5">
+            {{ copy.modal.subtitle }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          @click="$emit('close')"
+          class="text-2xl font-light text-[#161412] hover:opacity-60 leading-none px-2 py-1 cursor-pointer transition-opacity"
+          :aria-label="copy.modal.close"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="bg-white">
+        <iframe
+          :src="RESTAURANT_INFO.reservationUrl"
+          title="La Seda Granollers DISH Reservation"
+          class="h-[65vh] sm:h-[580px] w-full bg-white border-0"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="px-6 py-4 border-t border-[#161412]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em]">
+        <span class="text-[#6B645C]">{{ copy.modal.fallback }}</span>
+        <div class="flex flex-wrap items-center gap-6">
+          <a
+            :href="RESTAURANT_INFO.reservationUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#161412] border-b border-[#161412]/35 hover:border-[#161412] pb-0.5 transition-colors"
           >
-            ✕
-          </button>
-        </div>
-
-        <div class="flex-1 bg-white min-h-[420px]">
-          <iframe
-            :src="info.reservationUrl"
-            class="w-full h-[480px] border-0"
-            title="La Seda Granollers — Reservas"
-          ></iframe>
-        </div>
-
-        <div class="px-8 py-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span class="text-[13px] text-muted">{{ copy.modal.fallback }}</span>
-          <div class="flex items-center gap-6 label">
-            <a :href="info.reservationUrl" target="_blank" rel="noopener noreferrer" class="link-line">
-              {{ copy.modal.openNewTab }} ↗
-            </a>
-            <a :href="info.phoneHref" class="link-line">{{ info.phoneDisplay }}</a>
-          </div>
+            {{ copy.modal.openNewTab }} →
+          </a>
+          <a
+            :href="RESTAURANT_INFO.phoneHref"
+            class="text-[#161412] border-b border-[#161412]/35 hover:border-[#161412] pb-0.5 transition-colors"
+          >
+            {{ copy.modal.callNow }}
+          </a>
         </div>
       </div>
     </div>
-  </Transition>
+  </div>
 </template>
 
 <script setup>
 import { RESTAURANT_INFO } from '../data/translations';
 
 defineProps({
-  open: { type: Boolean, default: false },
+  open: { type: Boolean, required: true },
   copy: { type: Object, required: true },
 });
-defineEmits(['close']);
 
-const info = RESTAURANT_INFO;
+defineEmits(['close']);
 </script>

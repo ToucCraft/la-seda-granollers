@@ -1,124 +1,193 @@
 <template>
-  <section id="contact" class="py-24 sm:py-32 lg:py-40 border-t border-line">
-    <div class="container-x">
-      <SectionHeader
-        index="04"
-        :kicker="copy.visit.kicker"
-        :title="copy.visit.title"
-      />
+  <section id="visit" class="py-24 sm:py-36 px-6 sm:px-12 bg-[#F6F4EF]">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="mb-14">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-[#6B645C]">
+          05 — {{ copy.visit.kicker }}
+        </p>
+        <h2 class="font-serif font-light text-4xl sm:text-5xl text-[#161412] mt-3">
+          {{ copy.visit.title }}
+        </h2>
+      </div>
 
-      <div class="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-16">
-        <!-- Info -->
-        <div class="lg:col-span-6 space-y-14 min-w-0">
-          <div v-reveal>
-            <p class="label text-muted mb-6">{{ copy.visit.hoursTitle }}</p>
-            <dl class="border-t border-line">
+      <!-- Row 1: Hours, Contact, Amenities & Map -->
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 pb-20 border-b border-[#161412]/12">
+        <div class="lg:col-span-5 space-y-10">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-4">
+              {{ copy.visit.hoursTitle }}
+            </p>
+            <div class="border-t border-[#161412]/12 divide-y divide-[#161412]/12">
               <div
                 v-for="row in copy.visit.hours"
                 :key="row.days"
-                class="py-5 border-b border-line flex flex-col sm:flex-row sm:justify-between gap-1.5 sm:gap-6 text-[15px]"
+                class="py-3.5 flex justify-between gap-4 text-sm"
               >
-                <dt>{{ row.days }}</dt>
-                <dd class="text-muted sm:text-right">
-                  <div v-for="slot in row.slots" :key="slot">{{ slot }}</div>
-                </dd>
+                <span class="font-light text-[#161412]">{{ row.days }}</span>
+                <span class="font-light text-[#6B645C] tabular-nums text-right">
+                  {{ row.slots.join(' · ') }}
+                </span>
               </div>
-            </dl>
+            </div>
           </div>
 
-          <div v-reveal class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+          <div class="grid sm:grid-cols-2 gap-6 pt-2 text-sm font-light">
+            <div class="sm:col-span-2">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-1.5">
+                {{ copy.visit.addressLabel }}
+              </p>
+              <p class="text-[#161412]">
+                {{ RESTAURANT_INFO.address }}, {{ RESTAURANT_INFO.city }}
+              </p>
+            </div>
+
             <div>
-              <p class="label text-muted mb-4">{{ copy.visit.addressLabel }}</p>
-              <p class="text-[15px] leading-relaxed">{{ info.address }}<br />{{ info.city }}</p>
-              <a :href="info.mapsUrl" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block label link-line">
-                {{ copy.visit.openMap }} ↗
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-1.5">
+                {{ copy.visit.phoneLabel }}
+              </p>
+              <a
+                :href="RESTAURANT_INFO.phoneHref"
+                class="text-[#161412] hover:border-b hover:border-[#161412] transition-colors"
+              >
+                {{ RESTAURANT_INFO.phoneDisplay }}
               </a>
             </div>
-            <div class="space-y-6">
-              <div>
-                <p class="label text-muted mb-3">{{ copy.visit.phoneLabel }}</p>
-                <a :href="info.phoneHref" class="text-[15px] link-line">{{ info.phoneDisplay }}</a>
-              </div>
-              <div>
-                <p class="label text-muted mb-3">{{ copy.visit.emailLabel }}</p>
-                <a :href="info.emailHref" class="text-[15px] link-line break-all">{{ info.email }}</a>
-              </div>
-              <div>
-                <p class="label text-muted mb-3">Instagram</p>
-                <a :href="info.instagramUrl" target="_blank" rel="noopener noreferrer" class="text-[15px] link-line">
-                  {{ info.instagramHandle }} ↗
-                </a>
-              </div>
+
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-1.5">
+                {{ copy.visit.emailLabel }}
+              </p>
+              <a
+                :href="RESTAURANT_INFO.emailHref"
+                class="text-[#161412] hover:border-b hover:border-[#161412] transition-colors break-all"
+              >
+                {{ RESTAURANT_INFO.email }}
+              </a>
             </div>
           </div>
 
-          <div v-reveal class="space-y-6 pt-6 border-t border-line">
+          <div class="space-y-4 pt-2 border-t border-[#161412]/12">
             <div>
-              <p class="label text-muted mb-3.5">{{ copy.visit.amenitiesTitle }}</p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  v-for="am in copy.visit.amenities"
-                  :key="am.label"
-                  class="px-3 py-1.5 text-[12px] text-ink/80 bg-white/55 border border-line rounded-[2px]"
-                >
-                  {{ am.label }}
-                </span>
-              </div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-1.5">
+                {{ copy.visit.amenitiesTitle }}
+              </p>
+              <p class="text-[13px] font-light text-[#6B645C] leading-relaxed">
+                {{ copy.visit.amenities.map((a) => a.label).join(' · ') }}
+              </p>
             </div>
 
             <div>
-              <p class="label text-muted mb-3.5">{{ copy.visit.paymentsTitle }}</p>
-              <div class="flex flex-wrap gap-1.5">
-                <span
-                  v-for="pm in copy.visit.payments"
-                  :key="pm"
-                  class="px-2.5 py-1 text-[11px] tracking-wide text-muted bg-bone/70 rounded-[2px]"
-                >
-                  {{ pm }}
-                </span>
-              </div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-1.5">
+                {{ copy.visit.paymentsTitle }}
+              </p>
+              <p class="text-[13px] font-light text-[#6B645C] leading-relaxed">
+                {{ copy.visit.payments.join(' · ') }}
+              </p>
             </div>
-          </div>
-
-          <div v-reveal class="overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-bone border border-line rounded-[2px] shadow-[0_12px_36px_-20px_rgba(22,21,19,0.2)]">
-            <iframe
-              :src="info.mapsEmbedUrl"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="La Seda Granollers"
-            ></iframe>
           </div>
         </div>
 
-        <!-- Form -->
-        <div class="lg:col-span-5 lg:col-start-8 min-w-0">
-          <div class="lg:sticky lg:top-28 bg-white/60 border border-line rounded-[2px] p-7 sm:p-10">
-            <h3 v-reveal class="font-display text-[32px] sm:text-[36px] leading-tight">{{ copy.visit.formTitle }}</h3>
-            <p v-reveal class="mt-4 text-[14px] text-muted leading-relaxed">{{ copy.visit.formSubtitle }}</p>
+        <div class="lg:col-span-7 flex flex-col">
+          <iframe
+            :src="RESTAURANT_INFO.mapsEmbedUrl"
+            title="La Seda Granollers location map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-[380px] sm:h-[440px] border border-[#161412]/12 grayscale contrast-[1.04] hover:grayscale-0 transition-all duration-700 bg-[#EDEAE2] rounded-none"
+          ></iframe>
+          <a
+            :href="RESTAURANT_INFO.mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 self-end text-[11px] uppercase tracking-[0.2em] text-[#161412] border-b border-[#161412]/35 hover:border-[#161412] pb-0.5 transition-colors"
+          >
+            {{ copy.visit.openMap }} →
+          </a>
+        </div>
+      </div>
 
-            <form data-tc-form @submit="onLocalSubmitCheck" class="mt-10 space-y-6">
-              <input type="text" name="name" required :placeholder="copy.visit.namePlaceholder + ' *'" class="field" />
-              <input type="email" name="email" required :placeholder="copy.visit.emailPlaceholder + ' *'" class="field" />
-              <input type="tel" name="phone" :placeholder="copy.visit.phonePlaceholder" class="field" />
-              <select name="subject" class="field cursor-pointer" :aria-label="copy.visit.subjectLabel">
-                <option v-for="subj in copy.visit.subjects" :key="subj" :value="subj">{{ subj }}</option>
-              </select>
+      <!-- Row 2: Minimalist CRM Contact Form -->
+      <div class="pt-20 grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <h3 class="font-serif font-light text-3xl sm:text-4xl text-[#161412] leading-tight">
+            {{ copy.visit.formTitle }}
+          </h3>
+          <p class="text-sm font-light text-[#6B645C] leading-relaxed max-w-md">
+            {{ copy.visit.formSubtitle }}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form data-tc-form class="space-y-7">
+            <div class="grid sm:grid-cols-2 gap-7">
+              <div>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  :placeholder="copy.visit.namePlaceholder"
+                  class="w-full bg-transparent border-0 border-b border-[#161412]/25 focus:border-[#161412] focus:outline-none rounded-none px-0 py-3 text-sm font-light text-[#161412] placeholder:text-[#6B645C]/60 transition-colors"
+                />
+              </div>
+
+              <div>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  :placeholder="copy.visit.emailPlaceholder"
+                  class="w-full bg-transparent border-0 border-b border-[#161412]/25 focus:border-[#161412] focus:outline-none rounded-none px-0 py-3 text-sm font-light text-[#161412] placeholder:text-[#6B645C]/60 transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-7">
+              <div>
+                <input
+                  type="tel"
+                  name="phone"
+                  :placeholder="copy.visit.phonePlaceholder"
+                  class="w-full bg-transparent border-0 border-b border-[#161412]/25 focus:border-[#161412] focus:outline-none rounded-none px-0 py-3 text-sm font-light text-[#161412] placeholder:text-[#6B645C]/60 transition-colors"
+                />
+              </div>
+
+              <div>
+                <select
+                  name="subject"
+                  aria-label="Subject"
+                  class="w-full bg-transparent border-0 border-b border-[#161412]/25 focus:border-[#161412] focus:outline-none rounded-none px-0 py-3 text-sm font-light text-[#161412] transition-colors cursor-pointer"
+                >
+                  <option
+                    v-for="subj in copy.visit.subjects"
+                    :key="subj"
+                    :value="subj"
+                    class="bg-[#F6F4EF] text-[#161412]"
+                  >
+                    {{ subj }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div>
               <textarea
                 name="message"
-                rows="4"
+                rows="3"
                 required
                 :placeholder="copy.visit.messagePlaceholder"
-                class="field resize-none"
+                class="w-full bg-transparent border-0 border-b border-[#161412]/25 focus:border-[#161412] focus:outline-none rounded-none px-0 py-3 text-sm font-light text-[#161412] placeholder:text-[#6B645C]/60 transition-colors resize-none"
               ></textarea>
+            </div>
 
-              <button type="submit" class="btn-dark w-full mt-4">
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="bg-[#161412] hover:bg-[#7C4A33] text-[#F6F4EF] px-9 py-4 text-[11px] uppercase tracking-[0.22em] rounded-none transition-colors cursor-pointer"
+              >
                 {{ copy.visit.sendBtn }}
               </button>
-
-              <p v-if="localNotice" class="text-[13px] text-muted text-center">{{ localNotice }}</p>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -126,23 +195,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
 import { RESTAURANT_INFO } from '../data/translations';
-import SectionHeader from './SectionHeader.vue';
 
 defineProps({
   copy: { type: Object, required: true },
 });
-
-const info = RESTAURANT_INFO;
-const localNotice = ref('');
-
-const onLocalSubmitCheck = (e) => {
-  // In TouchCraft deployed containers, touchcraft-bridge.js intercepts [data-tc-form].
-  // When previewing standalone without the bridge, prevent a page reload.
-  if (!window.TouchCraft) {
-    e.preventDefault();
-    localNotice.value = '✓';
-  }
-};
 </script>

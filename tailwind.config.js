@@ -4,20 +4,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        paper: '#F4F1EB',
-        bone: '#EAE5DC',
-        ink: '#161513',
-        muted: '#77716A',
-        line: '#DCD6CC',
-        rust: '#8C3F23',
-        night: '#121311',
-      },
-      letterSpacing: {
-        label: '0.2em',
+        linen: '#F6F4EF',
+        stonebg: '#EDEAE2',
+        obsidian: '#12110F',
+        ink: '#161412',
+        muted: '#6B645C',
+        clay: '#7C4A33',
       },
     },
   },

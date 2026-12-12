@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-paper text-ink">
+  <div class="min-h-screen flex flex-col bg-[#F6F4EF] text-[#161412]">
     <Navbar
       :lang="lang"
       :copy="copy"

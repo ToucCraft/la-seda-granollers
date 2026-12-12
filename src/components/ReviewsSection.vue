@@ -1,17 +1,34 @@
 <template>
-  <section id="reviews" class="py-28 sm:py-40">
-    <div class="container-x">
-      <p v-reveal class="label text-muted text-center mb-16">{{ copy.reviews.kicker }} — 5.0 / 5</p>
+  <section id="reviews" class="py-24 sm:py-32 px-6 sm:px-12 bg-[#F6F4EF] border-b border-[#161412]/12">
+    <div class="max-w-[1320px] mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#161412]/12">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#6B645C]">
+            04 — {{ copy.reviews.kicker }}
+          </p>
+          <h2 class="font-serif font-light text-3xl sm:text-4xl text-[#161412] mt-2">
+            {{ copy.reviews.title }}
+          </h2>
+        </div>
 
-      <div class="max-w-4xl mx-auto space-y-20">
-        <figure v-for="(rev, i) in copy.reviews.items" :key="rev.author + rev.date" v-reveal="i * 120" class="text-center">
-          <blockquote class="font-display font-light italic text-[30px] sm:text-[44px] leading-[1.2]">
-            “{{ rev.quote }}”
-          </blockquote>
-          <figcaption class="mt-8 label text-muted">
-            {{ rev.author }} <span class="mx-2 opacity-50">/</span> {{ rev.date }}
-          </figcaption>
-        </figure>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#6B645C]">
+          5.0 / 5.0 · {{ copy.reviews.foodRating }} &amp; {{ copy.reviews.serviceRating }}
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#161412]/12 pt-10">
+        <blockquote
+          v-for="review in copy.reviews.items"
+          :key="review.author + review.date"
+          class="py-8 md:py-4 md:first:pr-12 md:last:pl-12 flex flex-col justify-between gap-8"
+        >
+          <p class="font-serif italic font-light text-2xl sm:text-[28px] leading-[1.35] text-[#161412]">
+            “{{ review.quote }}”
+          </p>
+          <footer class="text-[11px] uppercase tracking-[0.2em] text-[#6B645C]">
+            {{ review.author }} — {{ review.date }}
+          </footer>
+        </blockquote>
       </div>
     </div>
   </section>
