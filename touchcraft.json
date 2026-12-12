@@ -1,0 +1,52 @@
+{
+  "business_name": "La Seda Granollers",
+  "font": "DM Sans",
+  "heading_font": "Playfair Display",
+  "palette": {
+    "primary": "#B85D3B",
+    "secondary": "#8C3F23",
+    "background": "#F8F4EE",
+    "surface": "#FFFFFF",
+    "text": "#171412",
+    "accent": "#C99449"
+  },
+  "cookie_banner": true,
+  "editable_slots": [
+    "hero_eyebrow",
+    "hero_title",
+    "hero_subtitle",
+    "hero_cta",
+    "about_title",
+    "about_text",
+    "menu_title",
+    "rooftop_title",
+    "rooftop_text"
+  ],
+  "cookie_title": {
+    "en": "Cookies & Privacy",
+    "es": "Cookies y Privacidad",
+    "ca": "Galetes i Privacitat"
+  },
+  "cookie_text": {
+    "en": "La Seda Granollers uses essential cookies for table reservations and preferences.",
+    "es": "La Seda Granollers utiliza cookies esenciales para reservas de mesa y preferencias de idioma.",
+    "ca": "La Seda Granollers utilitza galetes essencials per a reserves de taula i preferències d'idioma."
+  },
+  "seo": {
+    "title": {
+      "en": "La Seda Granollers — Spanish & Asian Fusion Restaurant & Rooftop Bar",
+      "es": "La Seda Granollers — Restaurante de Cocina Española y Asiática & Rooftop Bar",
+      "ca": "La Seda Granollers — Restaurant de Cuina Espanyola i Asiàtica & Rooftop Bar"
+    },
+    "description": {
+      "en": "Brunch, lunch, dinner, signature cocktails, and rooftop evenings in the heart of Granollers (Carrer de Joan Prim, 5-7). Gluten-free, vegan, and vegetarian options.",
+      "es": "Brunch, almuerzo, cena, cócteles de autor y veladas en nuestra azotea en el corazón de Granollers (Carrer de Joan Prim, 5-7). Opciones sin gluten, veganas y vegetarianas.",
+      "ca": "Brunch, dinar, sopar, còctels d'autor i vetllades al nostre rooftop bar al cor de Granollers (Carrer de Joan Prim, 5-7). Opcions sense gluten, veganes i vegetarianes."
+    },
+    "keywords": {
+      "en": "La Seda Granollers, Spanish Asian fusion Granollers, rooftop bar Granollers, gluten free restaurant Granollers, tapas ceviche",
+      "es": "La Seda Granollers, restaurante Granollers, cocina española y asiática, rooftop bar Granollers, sin gluten, reservas",
+      "ca": "La Seda Granollers, restaurant Granollers, cuina espanyola i asiàtica, rooftop bar Granollers, sense gluten, reserves"
+    }
+  }
+}
