@@ -1,0 +1,43 @@
+# Required GitHub Secret: TOUCHCRAFT_API_KEY (without it deploy fails with HTTP 401)
+# 1. In TouchCraft App Settings -> Source & Git generate a scoped Project Deploy Token (tc_dep_...),
+#    or create an Account API Key (tc_...) in Settings -> MCP & API. Do NOT use a GitHub PAT.
+# 2. In GitHub open Repo -> Settings -> Secrets and variables -> Actions -> Repository secrets
+#    (NOT Variables or Environment secrets) and add TOUCHCRAFT_API_KEY.
+
+name: Deploy to TouchCraft
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger TouchCraft Git Deploy
+        env:
+          TOUCHCRAFT_API_KEY: ${{ secrets.TOUCHCRAFT_API_KEY }}
+        run: |
+          KEY=$(printf "%s" "$TOUCHCRAFT_API_KEY" | tr -d "[:space:]")
+          KEY="${KEY#Bearer }"
+          if [ -z "$KEY" ]; then
+            echo "::error::Missing TOUCHCRAFT_API_KEY secret. Add it in GitHub Repo -> Settings -> Secrets and variables -> Actions -> Repository secrets (not Variables or Environment secrets)."
+            exit 1
+          fi
+          case "$KEY" in
+            tc_*) ;;
+            *) echo "::error::TOUCHCRAFT_API_KEY must be a project deploy token (tc_dep_... from App Settings) or account API key (tc_... from Settings -> MCP & API), not a GitHub PAT."; exit 1 ;;
+          esac
+          PAYLOAD=$(jq -nc \
+            --arg ref "${{ github.sha }}" \
+            --arg msg "GitHub Actions (${{ github.ref_name }})" \
+            '{ref: $ref, message: $msg, auto_deploy: true}')
+          curl --fail-with-body -sS -X POST \
+            "https://api-builder.touch-craft.com/api/v1/385dd508-c587-406a-b8c3-4520786f709b/git/deploy" \
+            -H "X-API-Key: $KEY" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"
