@@ -13,17 +13,17 @@
       <h1
         data-tc-editable="hero_title"
         v-reveal
-        class="font-display font-light text-[44px] leading-[1] sm:text-[72px] lg:text-[96px] xl:text-[108px] max-w-[14ch] sm:max-w-4xl text-balance"
+        class="font-display font-light text-[42px] leading-[1.08] sm:text-[64px] lg:text-[80px] xl:text-[90px] max-w-6xl"
       >
         {{ copy.hero.title }}
       </h1>
 
-      <span v-reveal="100" class="block w-12 h-px bg-white/40 my-8 sm:my-10"></span>
+      <span v-reveal="100" class="block w-12 h-px bg-white/40 my-7 sm:my-9"></span>
 
       <p
         data-tc-editable="hero_subtitle"
         v-reveal="150"
-        class="text-[15px] sm:text-[17px] text-white/80 leading-relaxed max-w-xl font-light text-balance"
+        class="text-[15px] sm:text-[17px] text-white/80 leading-relaxed max-w-2xl font-light"
       >
         {{ copy.hero.subtitle }}
       </p>
