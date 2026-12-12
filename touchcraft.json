@@ -10,7 +10,7 @@
     "text": "#171412",
     "accent": "#C99449"
   },
-  "cookie_banner": true,
+  "cookie_banner": false,
   "editable_slots": [
     "hero_eyebrow",
     "hero_title",

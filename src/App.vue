@@ -23,6 +23,8 @@
       :copy="copy"
       @close="reserveOpen = false"
     />
+
+    <CookieBanner :lang="lang" />
   </div>
 </template>
 
@@ -38,6 +40,7 @@ import ReviewsSection from './components/ReviewsSection.vue';
 import VisitContactSection from './components/VisitContactSection.vue';
 import FooterSection from './components/FooterSection.vue';
 import ReservationModal from './components/ReservationModal.vue';
+import CookieBanner from './components/CookieBanner.vue';
 
 const VALID_LANGS = ['es', 'ca', 'en'];
 
