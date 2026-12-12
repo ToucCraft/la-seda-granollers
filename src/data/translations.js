@@ -8,6 +8,8 @@ export const RESTAURANT_INFO = {
   phoneHref: 'tel:+34604869582',
   email: 'lasedagranollers@gmail.com',
   emailHref: 'mailto:lasedagranollers@gmail.com',
+  instagramUrl: 'https://www.instagram.com/laseda_granollers/?hl=es',
+  instagramHandle: '@laseda_granollers',
   reservationUrl: 'https://reservation.dish.co/widget/hydra-fcaea530-baa0-49d8-b283-e7a1cb80ca76',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Carrer+de+Joan+Prim+5-7+08401+Granollers+Spain',
   mapsEmbedUrl: 'https://www.google.com/maps?q=Carrer+de+Joan+Prim+5-7+08401+Granollers+Spain&output=embed',

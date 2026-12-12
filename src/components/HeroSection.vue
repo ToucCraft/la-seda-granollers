@@ -1,54 +1,51 @@
 <template>
-  <section id="top" class="relative h-[100svh] min-h-[620px] overflow-hidden bg-night text-white">
+  <section id="top" class="relative h-[100svh] min-h-[600px] overflow-hidden bg-night text-white">
     <img
-      src="/images/hero-dining.jpg"
-      alt="La Seda Granollers"
-      class="absolute inset-0 w-full h-full object-cover hero-zoom"
+      src="/images/hero-interior.webp"
+      alt="Interior y barra de La Seda Granollers"
+      class="absolute inset-0 w-full h-full object-cover object-[68%_35%] hero-zoom"
+      fetchpriority="high"
     />
-    <div class="absolute inset-0 bg-black/45"></div>
-    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+    <div class="absolute inset-0 bg-night/55"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(18,19,17,0.15)_0%,rgba(18,19,17,0.65)_100%)]"></div>
 
-    <div class="relative h-full container-x flex flex-col justify-end pb-14 sm:pb-20">
-      <p data-tc-editable="hero_eyebrow" v-reveal class="label text-white/70 mb-6">
-        {{ copy.hero.eyebrow }}
-      </p>
-
+    <div class="relative h-full container-x flex flex-col items-center justify-center text-center">
       <h1
         data-tc-editable="hero_title"
-        v-reveal="100"
-        class="font-display font-light text-[52px] sm:text-[84px] lg:text-[112px] leading-[0.95] max-w-5xl"
+        v-reveal
+        class="font-display font-light text-[44px] leading-[1] sm:text-[72px] lg:text-[96px] xl:text-[108px] max-w-[14ch] sm:max-w-4xl text-balance"
       >
         {{ copy.hero.title }}
       </h1>
 
-      <div class="mt-10 sm:mt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-        <p
-          data-tc-editable="hero_subtitle"
-          v-reveal="200"
-          class="text-[15px] sm:text-base text-white/75 leading-relaxed max-w-md font-light"
+      <span v-reveal="100" class="block w-12 h-px bg-white/40 my-8 sm:my-10"></span>
+
+      <p
+        data-tc-editable="hero_subtitle"
+        v-reveal="150"
+        class="text-[15px] sm:text-[17px] text-white/80 leading-relaxed max-w-xl font-light text-balance"
+      >
+        {{ copy.hero.subtitle }}
+      </p>
+
+      <div v-reveal="250" class="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
+        <button
+          type="button"
+          data-tc-editable="hero_cta"
+          @click="$emit('open-reserve')"
+          class="btn-light min-w-[220px]"
         >
-          {{ copy.hero.subtitle }}
-        </p>
-
-        <div v-reveal="300" class="flex flex-wrap items-center gap-6">
-          <button
-            type="button"
-            data-tc-editable="hero_cta"
-            @click="$emit('open-reserve')"
-            class="btn-light"
-          >
-            {{ copy.hero.ctaPrimary }}
-          </button>
-          <a href="#menu" class="label link-line text-white/90">{{ copy.hero.ctaSecondary }}</a>
-        </div>
+          {{ copy.hero.ctaPrimary }}
+        </button>
+        <a href="#menu" class="label link-line text-white/90">{{ copy.hero.ctaSecondary }}</a>
       </div>
+    </div>
 
-      <div class="mt-12 pt-6 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 label text-white/60">
-        <span class="flex items-center gap-2.5">
-          <span class="w-1.5 h-1.5 rounded-full" :class="isOpenNow ? 'bg-emerald-400' : 'bg-white/40'"></span>
-          {{ isOpenNow ? copy.hero.openNow : copy.hero.closedNow }}
-        </span>
-        <a :href="info.phoneHref" class="link-line hover:text-white transition-colors">{{ info.phoneDisplay }}</a>
+    <!-- Bottom status -->
+    <div class="absolute inset-x-0 bottom-0">
+      <div class="container-x pb-6 sm:pb-8 flex items-center justify-center gap-3 label text-white/60">
+        <span class="w-1.5 h-1.5 rounded-full" :class="isOpenNow ? 'bg-emerald-400' : 'bg-white/40'"></span>
+        <span>{{ isOpenNow ? copy.hero.openNow : copy.hero.closedNow }}</span>
       </div>
     </div>
   </section>
@@ -56,14 +53,11 @@
 
 <script setup>
 import { computed } from 'vue';
-import { RESTAURANT_INFO } from '../data/translations';
 
 defineProps({
   copy: { type: Object, required: true },
 });
 defineEmits(['open-reserve']);
-
-const info = RESTAURANT_INFO;
 
 const isOpenNow = computed(() => {
   try {

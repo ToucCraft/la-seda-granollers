@@ -1,33 +1,32 @@
 <template>
-  <section id="contact" class="py-28 sm:py-40 border-t border-line">
+  <section id="contact" class="py-24 sm:py-32 lg:py-40 border-t border-line">
     <div class="container-x">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 mb-20 sm:mb-24">
-        <p v-reveal class="lg:col-span-3 label text-muted">04 — {{ copy.visit.kicker }}</p>
-        <h2 v-reveal class="lg:col-span-9 font-display text-[40px] sm:text-[60px] lg:text-[72px] leading-[1.02]">
-          {{ copy.visit.title }}
-        </h2>
-      </div>
+      <SectionHeader
+        index="04"
+        :kicker="copy.visit.kicker"
+        :title="copy.visit.title"
+      />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-16">
         <!-- Info -->
-        <div class="lg:col-span-6 space-y-16">
+        <div class="lg:col-span-6 space-y-14 min-w-0">
           <div v-reveal>
             <p class="label text-muted mb-6">{{ copy.visit.hoursTitle }}</p>
             <dl class="border-t border-line">
               <div
                 v-for="row in copy.visit.hours"
                 :key="row.days"
-                class="py-5 border-b border-line flex justify-between gap-6 text-[15px]"
+                class="py-5 border-b border-line flex flex-col sm:flex-row sm:justify-between gap-1.5 sm:gap-6 text-[15px]"
               >
                 <dt>{{ row.days }}</dt>
-                <dd class="text-muted text-right">
+                <dd class="text-muted sm:text-right">
                   <div v-for="slot in row.slots" :key="slot">{{ slot }}</div>
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div v-reveal class="grid sm:grid-cols-2 gap-10">
+          <div v-reveal class="grid grid-cols-1 sm:grid-cols-2 gap-10">
             <div>
               <p class="label text-muted mb-4">{{ copy.visit.addressLabel }}</p>
               <p class="text-[15px] leading-relaxed">{{ info.address }}<br />{{ info.city }}</p>
@@ -37,22 +36,28 @@
             </div>
             <div class="space-y-6">
               <div>
-                <p class="label text-muted mb-4">{{ copy.visit.phoneLabel }}</p>
+                <p class="label text-muted mb-3">{{ copy.visit.phoneLabel }}</p>
                 <a :href="info.phoneHref" class="text-[15px] link-line">{{ info.phoneDisplay }}</a>
               </div>
               <div>
-                <p class="label text-muted mb-4">{{ copy.visit.emailLabel }}</p>
+                <p class="label text-muted mb-3">{{ copy.visit.emailLabel }}</p>
                 <a :href="info.emailHref" class="text-[15px] link-line break-all">{{ info.email }}</a>
+              </div>
+              <div>
+                <p class="label text-muted mb-3">Instagram</p>
+                <a :href="info.instagramUrl" target="_blank" rel="noopener noreferrer" class="text-[15px] link-line">
+                  {{ info.instagramHandle }} ↗
+                </a>
               </div>
             </div>
           </div>
 
-          <div v-reveal class="text-[13px] leading-relaxed text-muted space-y-2">
-            <p>{{ copy.visit.amenities.map((a) => a.label).join(' · ') }}</p>
+          <div v-reveal class="text-[13px] leading-relaxed text-muted space-y-2 pt-2 border-t border-line">
+            <p class="pt-4">{{ copy.visit.amenities.map((a) => a.label).join(' · ') }}</p>
             <p class="opacity-80">{{ copy.visit.payments.join(' · ') }}</p>
           </div>
 
-          <div v-reveal class="overflow-hidden aspect-[16/10] bg-bone">
+          <div v-reveal class="overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-bone">
             <iframe
               :src="info.mapsEmbedUrl"
               class="w-full h-full border-0 grayscale contrast-[1.05] opacity-90"
@@ -64,9 +69,9 @@
         </div>
 
         <!-- Form -->
-        <div class="lg:col-span-5 lg:col-start-8">
+        <div class="lg:col-span-5 lg:col-start-8 min-w-0">
           <div class="lg:sticky lg:top-28">
-            <h3 v-reveal class="font-display text-[34px] leading-tight">{{ copy.visit.formTitle }}</h3>
+            <h3 v-reveal class="font-display text-[32px] sm:text-[36px] leading-tight">{{ copy.visit.formTitle }}</h3>
             <p v-reveal class="mt-4 text-[14px] text-muted leading-relaxed">{{ copy.visit.formSubtitle }}</p>
 
             <form data-tc-form @submit="onLocalSubmitCheck" class="mt-10 space-y-6">
@@ -100,6 +105,7 @@
 <script setup>
 import { ref } from 'vue';
 import { RESTAURANT_INFO } from '../data/translations';
+import SectionHeader from './SectionHeader.vue';
 
 defineProps({
   copy: { type: Object, required: true },
