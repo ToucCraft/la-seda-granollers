@@ -1,120 +1,54 @@
 <template>
-  <section id="top" class="relative overflow-hidden bg-[#F8F4EE] pt-8 pb-16 sm:pt-12 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Editorial Copy -->
-      <div class="lg:col-span-6 space-y-7">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span
-            data-tc-editable="hero_eyebrow"
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.16em] bg-[#EFE7DC] text-[#7D381F] border border-[#E2D5C5]"
-          >
-            <i class="fas fa-location-dot text-[#B85D3B]"></i>
-            {{ copy.hero.eyebrow }}
-          </span>
-          <span
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold border"
-            :class="isOpenNow
-              ? 'bg-[#1F2A24]/10 text-[#1F2A24] border-[#1F2A24]/20'
-              : 'bg-white text-[#6B5E53] border-[#E2D5C5]'"
-          >
-            <span
-              class="w-2 h-2 rounded-full"
-              :class="isOpenNow ? 'bg-emerald-600 animate-pulse' : 'bg-amber-600'"
-            ></span>
-            {{ isOpenNow ? copy.hero.openNow : copy.hero.closedNow }}
-          </span>
-        </div>
+  <section id="top" class="relative h-[100svh] min-h-[620px] overflow-hidden bg-night text-white">
+    <img
+      src="/images/hero-dining.jpg"
+      alt="La Seda Granollers"
+      class="absolute inset-0 w-full h-full object-cover hero-zoom"
+    />
+    <div class="absolute inset-0 bg-black/45"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
 
-        <h1
-          data-tc-editable="hero_title"
-          class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-bold text-[#171412] leading-[1.06] tracking-tight"
-        >
-          {{ copy.hero.title }}
-        </h1>
+    <div class="relative h-full container-x flex flex-col justify-end pb-14 sm:pb-20">
+      <p data-tc-editable="hero_eyebrow" v-reveal class="label text-white/70 mb-6">
+        {{ copy.hero.eyebrow }}
+      </p>
 
+      <h1
+        data-tc-editable="hero_title"
+        v-reveal="100"
+        class="font-display font-light text-[52px] sm:text-[84px] lg:text-[112px] leading-[0.95] max-w-5xl"
+      >
+        {{ copy.hero.title }}
+      </h1>
+
+      <div class="mt-10 sm:mt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
         <p
           data-tc-editable="hero_subtitle"
-          class="text-base sm:text-lg text-[#564B43] leading-relaxed max-w-xl"
+          v-reveal="200"
+          class="text-[15px] sm:text-base text-white/75 leading-relaxed max-w-md font-light"
         >
           {{ copy.hero.subtitle }}
         </p>
 
-        <div class="flex flex-wrap items-center gap-4 pt-1">
+        <div v-reveal="300" class="flex flex-wrap items-center gap-6">
           <button
             type="button"
-            @click="$emit('open-reserve')"
             data-tc-editable="hero_cta"
-            class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#B85D3B] hover:bg-[#9A482A] text-white text-sm font-bold tracking-wide shadow-lg shadow-[#B85D3B]/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+            @click="$emit('open-reserve')"
+            class="btn-light"
           >
-            <i class="fas fa-calendar-check text-xs"></i>
-            <span>{{ copy.hero.ctaPrimary }}</span>
+            {{ copy.hero.ctaPrimary }}
           </button>
-
-          <a
-            href="#menu"
-            class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-[#EFE7DC] text-[#171412] text-sm font-bold border border-[#D9CBB9] transition-all cursor-pointer"
-          >
-            <i class="fas fa-utensils text-xs text-[#B85D3B]"></i>
-            <span>{{ copy.hero.ctaSecondary }}</span>
-          </a>
-        </div>
-
-        <!-- Subtle Trust & Craft Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E2D5C5]">
-          <div class="space-y-1">
-            <div class="text-xs font-bold text-[#171412] flex items-center gap-1.5">
-              <i class="fas fa-star text-[#C99449]"></i>
-              <span>{{ copy.hero.highlightFood }}</span>
-            </div>
-            <p class="text-[11px] text-[#7A6E65]">Food &amp; Service</p>
-          </div>
-          <div class="space-y-1">
-            <div class="text-xs font-bold text-[#171412] flex items-center gap-1.5">
-              <i class="fas fa-fire-burner text-[#B85D3B]"></i>
-              <span>{{ copy.hero.highlightKitchen }}</span>
-            </div>
-            <p class="text-[11px] text-[#7A6E65]">Granollers Center</p>
-          </div>
-          <div class="space-y-1">
-            <div class="text-xs font-bold text-[#171412] flex items-center gap-1.5">
-              <i class="fas fa-seedling text-emerald-700"></i>
-              <span>{{ copy.hero.highlightDietary }}</span>
-            </div>
-            <p class="text-[11px] text-[#7A6E65]">Inclusive Menu</p>
-          </div>
-          <div class="space-y-1">
-            <div class="text-xs font-bold text-[#171412] flex items-center gap-1.5">
-              <i class="fas fa-martini-glass-citrus text-[#B85D3B]"></i>
-              <span>{{ copy.hero.highlightRooftop }}</span>
-            </div>
-            <p class="text-[11px] text-[#7A6E65]">Cocktails &amp; Music</p>
-          </div>
+          <a href="#menu" class="label link-line text-white/90">{{ copy.hero.ctaSecondary }}</a>
         </div>
       </div>
 
-      <!-- Right Hero Visual -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border border-[#E2D5C5] aspect-[16/11] lg:aspect-[5/4.5] bg-[#171412]">
-          <img
-            src="/images/hero-dining.jpg"
-            alt="La Seda Granollers dining table and botanical cocktail"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#171412]/55 via-transparent to-transparent"></div>
-          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
-            <div class="backdrop-blur-md bg-[#171412]/65 border border-white/15 rounded-2xl px-4 py-3">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-[#D9AE68] font-bold">La Seda Granollers</p>
-              <p class="text-xs sm:text-sm font-medium text-[#F8F4EE]">Brunch · Lunch · Dinner · Rooftop Cocktails</p>
-            </div>
-            <a
-              :href="info.phoneHref"
-              class="hidden sm:inline-flex items-center gap-2 px-4 py-3 rounded-2xl backdrop-blur-md bg-[#F8F4EE]/90 text-[#171412] text-xs font-bold hover:bg-white transition"
-            >
-              <i class="fas fa-phone text-[#B85D3B]"></i>
-              {{ info.phoneDisplay }}
-            </a>
-          </div>
-        </div>
+      <div class="mt-12 pt-6 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 label text-white/60">
+        <span class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full" :class="isOpenNow ? 'bg-emerald-400' : 'bg-white/40'"></span>
+          {{ isOpenNow ? copy.hero.openNow : copy.hero.closedNow }}
+        </span>
+        <a :href="info.phoneHref" class="link-line hover:text-white transition-colors">{{ info.phoneDisplay }}</a>
       </div>
     </div>
   </section>

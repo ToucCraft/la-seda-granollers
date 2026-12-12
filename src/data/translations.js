@@ -40,10 +40,10 @@ export const TRANSLATIONS = {
     },
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
-      openNow: 'Open Now · Kitchen Active',
-      closedNow: 'Next Service · 13:00 / 20:00',
-      title: 'Spanish Heritage & Asian Craft in Quiet Elegance.',
-      subtitle: 'Welcome to La Seda Granollers — seasonal Iberian produce meets Peruvian-Asian precision, organic cuisine, and evenings on our rooftop bar.',
+      openNow: 'Open now',
+      closedNow: 'Opens at 13:00 · 20:00',
+      title: 'Spanish soul, Asian precision.',
+      subtitle: 'Seasonal Iberian produce, Peruvian-Asian technique and long evenings on the rooftop. In the heart of Granollers.',
       ctaPrimary: 'Reserve a Table',
       ctaSecondary: 'Explore the Menu',
       highlightFood: '5.0★ Guest Rating',
@@ -53,7 +53,7 @@ export const TRANSLATIONS = {
     },
     story: {
       kicker: 'Culinary Philosophy',
-      title: 'Where Mediterranean Warmth Meets Silk-Road Technique.',
+      title: 'Mediterranean produce, cooked with the patience of the East.',
       p1: 'In the heart of Granollers, La Seda pairs honest Spanish gastronomy and organic local harvests with bright Peruvian citrus, delicate Japanese cuts, and slow-simmered Asian glazes.',
       p2: 'Whether joining us for a sunlit brunch, a refined lunch, or candlelit dinner topped with artisan desserts and cocktails, our attentive kitchen welcomes every dietary preference — from gluten-free plates to vibrant vegan and vegetarian creations.',
       pillars: [
@@ -125,7 +125,7 @@ export const TRANSLATIONS = {
     },
     rooftop: {
       kicker: 'Above Granollers',
-      title: 'Rooftop Cocktails, Music & Private Celebrations.',
+      title: 'Evenings above Granollers.',
       desc: 'As twilight settles over Granollers, step upstairs or onto our open-air terrace. Curated background music, botanical cocktails, and warm hospitality set the stage for long dinners, intimate celebrations, and private group events.',
       cards: [
         { title: 'Open-Air Rooftop Bar', desc: 'Artisan cocktails, cava, and small sharing plates served under the Catalan evening sky.', icon: 'fa-champagne-glasses' },
@@ -137,7 +137,7 @@ export const TRANSLATIONS = {
     },
     reviews: {
       kicker: 'Guest Impressions',
-      title: 'Rated 5.0★ for Cuisine & Hospitality',
+      title: 'What our guests say',
       foodRating: 'Food Rating',
       serviceRating: 'Service Rating',
       items: [
@@ -222,10 +222,10 @@ export const TRANSLATIONS = {
     },
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
-      openNow: 'Abierto Ahora · Cocina Activa',
-      closedNow: 'Próximo Servicio · 13:00 / 20:00',
-      title: 'Cocina Española y Técnica Asiática con Encanto.',
-      subtitle: 'Bienvenidos a La Seda Granollers — producto ibérico y ecológico de temporada, precisión asiático-peruana, opciones sin gluten y veladas en nuestro rooftop bar.',
+      openNow: 'Abierto ahora',
+      closedNow: 'Abrimos a las 13:00 · 20:00',
+      title: 'Alma española, precisión asiática.',
+      subtitle: 'Producto ibérico de temporada, técnica asiático-peruana y largas noches en la azotea. En el corazón de Granollers.',
       ctaPrimary: 'Reservar Mesa',
       ctaSecondary: 'Ver la Carta',
       highlightFood: 'Valoración 5.0★',
@@ -235,7 +235,7 @@ export const TRANSLATIONS = {
     },
     story: {
       kicker: 'Nuestra Esencia',
-      title: 'Donde la Calidez Mediterránea se Une a la Ruta de la Seda.',
+      title: 'Producto mediterráneo, cocinado con la paciencia de Oriente.',
       p1: 'En pleno centro de Granollers, La Seda fusiona la gastronomía española honesta y los ingredientes ecológicos de cercanía con cítricos peruanos, cortes japoneses y brasas aromáticas.',
       p2: 'Ven a disfrutar de un brunch luminoso, un almuerzo relajado o una cena con buena música y cócteles artesanales. Cuidamos tus necesidades dietéticas con una cuidada selección sin gluten, vegana y vegetariana.',
       pillars: [
@@ -307,7 +307,7 @@ export const TRANSLATIONS = {
     },
     rooftop: {
       kicker: 'Sobre Granollers',
-      title: 'Bar en la Azotea, Buena Música y Eventos Privados.',
+      title: 'Noches sobre Granollers.',
       desc: 'Al caer la tarde en Granollers, sube a nuestro rooftop bar o disfruta de la terraza al aire libre. Música cuidada, cócteles de autor y un ambiente cálido pensado para celebraciones, cenas en grupo y eventos privados.',
       cards: [
         { title: 'Bar en la Azotea', desc: 'Cócteles botánicos, copas y tapas de autor bajo el cielo de Granollers.', icon: 'fa-champagne-glasses' },
@@ -404,10 +404,10 @@ export const TRANSLATIONS = {
     },
     hero: {
       eyebrow: 'Carrer de Joan Prim, 5-7 · Granollers',
-      openNow: 'Obert Ara · Cuina Activa',
-      closedNow: 'Pròxim Servei · 13:00 / 20:00',
-      title: 'Cuina Espanyola i Tècnica Asiàtica amb Ànima.',
-      subtitle: 'Benvinguts a La Seda Granollers — producte ibèric i ecològic de temporada, precisió asiàtico-peruana, opcions sense gluten i vespres al nostre rooftop bar.',
+      openNow: 'Obert ara',
+      closedNow: 'Obrim a les 13:00 · 20:00',
+      title: 'Ànima espanyola, precisió asiàtica.',
+      subtitle: 'Producte ibèric de temporada, tècnica asiàtico-peruana i llargues nits al terrat. Al cor de Granollers.',
       ctaPrimary: 'Reservar Taula',
       ctaSecondary: 'Explorar la Carta',
       highlightFood: 'Valoració 5.0★',
@@ -417,7 +417,7 @@ export const TRANSLATIONS = {
     },
     story: {
       kicker: 'La Nostra Essència',
-      title: 'On la Calidesa Mediterrània es Troba amb la Ruta de la Seda.',
+      title: 'Producte mediterrani, cuinat amb la paciència d’Orient.',
       p1: 'Al cor de Granollers, La Seda uneix la gastronomia espanyola honesta i els productes ecològics de proximitat amb cítrics peruans, talls japonesos i brases aromàtiques.',
       p2: 'Vine a gaudir d’un brunch lluminós, un dinar tranquil o un sopar amb bona música i còctels d’autor. Cuidem les teves necessitats dietètiques amb opcions sense gluten, veganes i vegetarianes.',
       pillars: [
@@ -489,7 +489,7 @@ export const TRANSLATIONS = {
     },
     rooftop: {
       kicker: 'Sobre Granollers',
-      title: 'Rooftop Bar, Bona Música i Esdeveniments Privats.',
+      title: 'Nits sobre Granollers.',
       desc: 'Quan cau el vespre a Granollers, puja al nostre rooftop bar o gaudeix de la terrassa exterior. Música seleccionada, còctels botànics i hospitalitat càlida per a sopars llargs i celebracions privades.',
       cards: [
         { title: 'Rooftop Bar Exterior', desc: 'Còctels artesanals, cava i tapes d’autor sota el cel de Granollers.', icon: 'fa-champagne-glasses' },

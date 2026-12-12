@@ -1,83 +1,62 @@
 <template>
-  <section id="rooftop" class="py-20 sm:py-28 bg-[#18221D] text-[#F8F4EE] relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
-      <!-- Left Copy & Evening Pillars -->
-      <div class="lg:col-span-6 space-y-6">
-        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#D9AE68]">
-          {{ copy.rooftop.kicker }}
-        </p>
+  <section id="rooftop" class="bg-night text-paper">
+    <div class="relative h-[70vh] min-h-[460px] overflow-hidden">
+      <img
+        src="/images/rooftop-bar.jpg"
+        alt="Rooftop bar de La Seda al atardecer"
+        class="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-night/20 via-night/10 to-night"></div>
+      <div class="relative h-full container-x flex flex-col justify-end pb-12">
+        <p v-reveal class="label text-white/60 mb-6">03 — {{ copy.rooftop.kicker }}</p>
         <h2
           data-tc-editable="rooftop_title"
-          class="font-display text-3xl sm:text-5xl font-bold leading-tight text-white"
+          v-reveal
+          class="font-display font-light text-[44px] sm:text-[72px] lg:text-[88px] leading-[0.98] max-w-4xl"
         >
           {{ copy.rooftop.title }}
         </h2>
-        <p data-tc-editable="rooftop_text" class="text-base text-[#D3DDD6] leading-relaxed">
+      </div>
+    </div>
+
+    <div class="container-x py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+      <div class="lg:col-span-5 space-y-10">
+        <p data-tc-editable="rooftop_text" v-reveal class="text-[15px] leading-[1.8] text-paper/65">
           {{ copy.rooftop.desc }}
         </p>
-
-        <div class="space-y-3.5 pt-2">
-          <div
-            v-for="card in copy.rooftop.cards"
-            :key="card.title"
-            class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4"
-          >
-            <div class="w-10 h-10 rounded-xl bg-[#C99449]/20 text-[#D9AE68] flex items-center justify-center shrink-0">
-              <i class="fas text-sm" :class="card.icon"></i>
-            </div>
-            <div>
-              <h3 class="font-sans font-bold text-sm text-white">{{ card.title }}</h3>
-              <p class="text-xs text-[#B9C7BE] mt-0.5 leading-relaxed">{{ card.desc }}</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <button
-            type="button"
-            @click="$emit('open-reserve')"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B85D3B] hover:bg-[#9A482A] text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer"
-          >
-            <i class="fas fa-calendar-check"></i>
-            <span>{{ copy.rooftop.reserveBtn }}</span>
+        <div v-reveal class="flex flex-wrap items-center gap-6">
+          <button type="button" @click="$emit('open-reserve')" class="btn-light">
+            {{ copy.rooftop.reserveBtn }}
           </button>
-          <a
-            href="#contact"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-[#F8F4EE] text-xs font-bold uppercase tracking-wider transition"
-          >
-            <i class="fas fa-envelope"></i>
-            <span>{{ copy.rooftop.inquireBtn }}</span>
-          </a>
+          <a href="#contact" class="label link-line text-paper/80">{{ copy.rooftop.inquireBtn }}</a>
         </div>
       </div>
 
-      <!-- Right Rooftop & Dessert Visual Stack -->
-      <div class="lg:col-span-6 space-y-4">
-        <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/15 aspect-[16/10]">
-          <img
-            src="/images/rooftop-bar.jpg"
-            alt="La Seda Granollers rooftop cocktail bar terrace at dusk"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div class="grid grid-cols-12 gap-4 items-center">
-          <div class="col-span-7 rounded-2xl overflow-hidden border border-white/15 aspect-[4/3]">
-            <img
-              src="/images/dessert-craft.jpg"
-              alt="Artisan dessert and spritz cocktail at La Seda"
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <div class="col-span-5 rounded-2xl bg-white/5 border border-white/10 p-5 space-y-2">
-            <i class="fas fa-cocktail text-[#D9AE68] text-xl"></i>
-            <p class="font-display text-lg font-semibold text-white leading-snug">
-              Twilight Cocktails &amp; Sweets
-            </p>
-            <p class="text-xs text-[#B9C7BE] leading-relaxed">
-              Served nightly until 00:00 in Granollers.
-            </p>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <div
+          v-for="(card, i) in copy.rooftop.cards"
+          :key="card.title"
+          v-reveal="i * 120"
+          class="py-7 border-t border-white/15 last:border-b grid grid-cols-12 gap-4"
+        >
+          <span class="col-span-2 label text-paper/40 pt-2">0{{ i + 1 }}</span>
+          <div class="col-span-10">
+            <h3 class="font-display text-[28px] leading-tight">{{ card.title }}</h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-paper/55">{{ card.desc }}</p>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="container-x pb-20 sm:pb-28">
+      <div v-reveal class="overflow-hidden aspect-[16/9] sm:aspect-[21/9]">
+        <img
+          src="/images/dessert-craft.jpg"
+          alt="Postre artesanal y cóctel"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
       </div>
     </div>
   </section>
