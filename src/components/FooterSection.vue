@@ -1,24 +1,30 @@
 <template>
   <footer class="bg-night text-paper/70">
-    <div class="container-x pt-20 sm:pt-24 pb-10">
-      <div class="text-center font-display font-light text-paper text-[40px] sm:text-[76px] lg:text-[108px] leading-[0.95] tracking-tight text-balance">
-        La Seda Granollers
+    <div class="container-x py-12 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <a href="#top" class="font-display font-light text-paper text-[28px] sm:text-[32px] leading-none tracking-tight">
+          La Seda Granollers
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-x-7 gap-y-2.5 label text-paper/75">
+          <a href="#story" class="hover:text-paper transition-colors">{{ copy.nav.story }}</a>
+          <a href="#menu" class="hover:text-paper transition-colors">{{ copy.nav.menu }}</a>
+          <a href="#rooftop" class="hover:text-paper transition-colors">{{ copy.nav.rooftop }}</a>
+          <a href="#contact" class="hover:text-paper transition-colors">{{ copy.nav.contact }}</a>
+        </nav>
       </div>
 
-      <div class="mt-14 sm:mt-16 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 text-[13px] text-center sm:text-left">
-        <div class="space-y-1.5">
-          <p class="text-paper/90">{{ info.address }}</p>
-          <p>{{ info.city }}</p>
-        </div>
+      <div class="mt-8 pt-7 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4 text-[13px]">
+        <p>{{ info.address }} · {{ info.city }}</p>
 
-        <div class="space-y-1.5 sm:text-center">
-          <a :href="info.phoneHref" class="block hover:text-paper transition-colors">{{ info.phoneDisplay }}</a>
-          <a :href="info.emailHref" class="block hover:text-paper transition-colors break-all">{{ info.email }}</a>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a :href="info.phoneHref" class="hover:text-paper transition-colors">{{ info.phoneDisplay }}</a>
+          <a :href="info.emailHref" class="hover:text-paper transition-colors">{{ info.email }}</a>
           <a
             :href="info.instagramUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 pt-1 text-paper/90 hover:text-white transition-colors"
+            class="inline-flex items-center gap-1.5 text-paper/90 hover:text-white transition-colors"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -28,18 +34,11 @@
             <span>{{ info.instagramHandle }}</span>
           </a>
         </div>
-
-        <nav class="flex flex-wrap justify-center sm:justify-end items-start gap-x-6 gap-y-2.5 label">
-          <a href="#story" class="hover:text-paper transition-colors">{{ copy.nav.story }}</a>
-          <a href="#menu" class="hover:text-paper transition-colors">{{ copy.nav.menu }}</a>
-          <a href="#rooftop" class="hover:text-paper transition-colors">{{ copy.nav.rooftop }}</a>
-          <a href="#contact" class="hover:text-paper transition-colors">{{ copy.nav.contact }}</a>
-        </nav>
       </div>
 
-      <div class="mt-14 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-paper/45">
+      <div class="mt-7 pt-5 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-paper/45">
         <span>© {{ new Date().getFullYear() }} {{ copy.footer.rights }}</span>
-        <button type="button" @click="imprintOpen = true" class="hover:text-paper transition-colors cursor-pointer">
+        <button type="button" @click="imprintOpen = true" class="text-left sm:text-right hover:text-paper transition-colors cursor-pointer">
           {{ copy.footer.imprint }}
         </button>
       </div>
