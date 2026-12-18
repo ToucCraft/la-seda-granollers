@@ -16,7 +16,11 @@
       <VisitContactSection :copy="copy" />
     </main>
 
-    <FooterSection :copy="copy" />
+    <FooterSection
+      :copy="copy"
+      @open-privacy="privacyOpen = true"
+      @open-cookies="cookieSettingsOpen = true"
+    />
 
     <ReservationModal
       :open="reserveOpen"
@@ -24,7 +28,24 @@
       @close="reserveOpen = false"
     />
 
-    <CookieBanner :lang="lang" />
+    <PrivacyModal
+      :open="privacyOpen"
+      :lang="lang"
+      @close="privacyOpen = false"
+    />
+
+    <CookieSettingsModal
+      :open="cookieSettingsOpen"
+      :lang="lang"
+      @close="cookieSettingsOpen = false"
+      @open-privacy="cookieSettingsOpen = false; privacyOpen = true"
+    />
+
+    <CookieBanner
+      :lang="lang"
+      @open-privacy="privacyOpen = true"
+      @open-cookies="cookieSettingsOpen = true"
+    />
   </div>
 </template>
 
@@ -40,6 +61,8 @@ import ReviewsSection from './components/ReviewsSection.vue';
 import VisitContactSection from './components/VisitContactSection.vue';
 import FooterSection from './components/FooterSection.vue';
 import ReservationModal from './components/ReservationModal.vue';
+import PrivacyModal from './components/PrivacyModal.vue';
+import CookieSettingsModal from './components/CookieSettingsModal.vue';
 import CookieBanner from './components/CookieBanner.vue';
 
 const VALID_LANGS = ['es', 'ca', 'en'];
@@ -59,6 +82,8 @@ const resolveInitialLang = () => {
 
 const lang = ref(resolveInitialLang());
 const reserveOpen = ref(false);
+const privacyOpen = ref(false);
+const cookieSettingsOpen = ref(false);
 
 const copy = computed(() => TRANSLATIONS[lang.value] || TRANSLATIONS.es);
 

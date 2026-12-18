@@ -25,7 +25,21 @@
       </div>
 
       <div class="md:text-right space-y-3">
-        <div>
+        <div class="flex flex-wrap md:justify-end items-center gap-x-6 gap-y-2">
+          <button
+            type="button"
+            @click="$emit('open-cookies')"
+            class="text-[11px] uppercase tracking-[0.2em] text-[#161412] border-b border-[#161412]/35 hover:border-[#161412] pb-0.5 cursor-pointer transition-colors"
+          >
+            {{ copy.footer.cookies }}
+          </button>
+          <button
+            type="button"
+            @click="$emit('open-privacy')"
+            class="text-[11px] uppercase tracking-[0.2em] text-[#161412] border-b border-[#161412]/35 hover:border-[#161412] pb-0.5 cursor-pointer transition-colors"
+          >
+            {{ copy.footer.privacy }}
+          </button>
           <button
             type="button"
             @click="imprintOpen = true"
@@ -79,6 +93,7 @@ import { RESTAURANT_INFO } from '../data/translations';
 defineProps({
   copy: { type: Object, required: true },
 });
+defineEmits(['open-privacy', 'open-cookies']);
 
 const imprintOpen = ref(false);
 </script>

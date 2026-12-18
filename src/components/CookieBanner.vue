@@ -11,14 +11,21 @@
         <p class="text-[10px] uppercase tracking-[0.22em] text-[#6B645C] mb-3">{{ t.title }}</p>
         <p class="text-[13px] font-light leading-relaxed text-[#161412]/80">
           {{ t.text }}
+          <button
+            type="button"
+            @click="$emit('open-privacy')"
+            class="underline underline-offset-4 hover:text-[#7C4A33] transition-colors cursor-pointer ml-1"
+          >
+            {{ t.policy }}
+          </button>
         </p>
         <div class="mt-6 flex items-center justify-between gap-4">
           <button
             type="button"
             class="text-[11px] uppercase tracking-[0.2em] text-[#6B645C] hover:text-[#161412] border-b border-transparent hover:border-[#161412]/40 pb-0.5 transition-colors cursor-pointer"
-            @click="decide('essential')"
+            @click="$emit('open-cookies')"
           >
-            {{ t.essential }}
+            {{ t.configure }}
           </button>
           <button
             type="button"
@@ -34,11 +41,12 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
   lang: { type: String, default: 'es' },
 });
+defineEmits(['open-privacy', 'open-cookies']);
 
 const KEY = 'laseda_cookie_consent';
 
@@ -46,19 +54,22 @@ const COPY = {
   es: {
     title: 'Cookies',
     text: 'Usamos cookies esenciales para las reservas y para recordar tu idioma. Con tu permiso, también algunas analíticas para mejorar la web.',
-    essential: 'Solo esenciales',
+    policy: 'Política de privacidad',
+    configure: 'Configurar',
     accept: 'Aceptar',
   },
   ca: {
     title: 'Galetes',
     text: 'Fem servir galetes essencials per a les reserves i per recordar el teu idioma. Amb el teu permís, també algunes d’analítiques per millorar el web.',
-    essential: 'Només essencials',
+    policy: 'Política de privacitat',
+    configure: 'Configurar',
     accept: 'Acceptar',
   },
   en: {
     title: 'Cookies',
     text: 'We use essential cookies for reservations and to remember your language. With your permission, also a few analytics cookies to improve the site.',
-    essential: 'Essential only',
+    policy: 'Data Privacy',
+    configure: 'Settings',
     accept: 'Accept',
   },
 };
@@ -66,12 +77,21 @@ const COPY = {
 const t = computed(() => COPY[props.lang] || COPY.es);
 const visible = ref(false);
 
+const onConsent = () => {
+  visible.value = false;
+};
+
 onMounted(() => {
+  window.addEventListener('laseda:cookie-consent', onConsent);
   try {
     if (!localStorage.getItem(KEY)) setTimeout(() => (visible.value = true), 1200);
   } catch {
     visible.value = true;
   }
+});
+
+onUnmounted(() => {
+  window.removeEventListener('laseda:cookie-consent', onConsent);
 });
 
 const decide = (value) => {

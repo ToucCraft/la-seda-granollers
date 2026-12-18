@@ -210,6 +210,8 @@ export const TRANSLATIONS = {
       rights: 'La Seda Granollers. All rights reserved.',
       imprint: 'Imprint & Legal Notice',
       imprintTitle: 'Legal Imprint (Aviso Legal)',
+      privacy: 'Data Privacy',
+      cookies: 'Cookie Settings',
     },
   },
 
@@ -392,6 +394,8 @@ export const TRANSLATIONS = {
       rights: 'La Seda Granollers. Todos los derechos reservados.',
       imprint: 'Aviso Legal (Imprint)',
       imprintTitle: 'Aviso Legal e Imprint',
+      privacy: 'Política de Privacidad',
+      cookies: 'Cookies',
     },
   },
 
@@ -574,6 +578,8 @@ export const TRANSLATIONS = {
       rights: 'La Seda Granollers. Tots els drets reservats.',
       imprint: 'Avís Legal (Imprint)',
       imprintTitle: 'Avís Legal i Imprint',
+      privacy: 'Política de Privacitat',
+      cookies: 'Galetes',
     },
   },
 };
