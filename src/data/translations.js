@@ -14,7 +14,12 @@ export const RESTAURANT_INFO = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Carrer+de+Joan+Prim+5-7+08401+Granollers+Spain',
   mapsEmbedUrl: 'https://www.google.com/maps?q=Carrer+de+Joan+Prim+5-7+08401+Granollers+Spain&output=embed',
   imprint: {
+    firstName: 'Zheao',
+    lastName: 'Zhang',
     owner: 'Zheao Zhang',
+    streetAddress: 'Carrer de Joan Prim 5-7',
+    postcode: '08401',
+    city: 'Granollers, España',
     address: 'Carrer de Joan Prim 5-7, 08401 Granollers, España',
     phone: '+34 604 869 582',
     email: 'lasedagranollers@gmail.com',

@@ -10,7 +10,7 @@
     <main class="flex-1">
       <HeroSection :copy="copy" @open-reserve="reserveOpen = true" />
       <StorySection :copy="copy" />
-      <MenuSection :copy="copy" />
+      <MenuSection :copy="copy" :lang="lang" />
       <RooftopEventsSection :copy="copy" @open-reserve="reserveOpen = true" />
       <ReviewsSection :copy="copy" />
       <VisitContactSection :copy="copy" />

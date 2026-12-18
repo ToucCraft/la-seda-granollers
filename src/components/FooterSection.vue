@@ -74,13 +74,40 @@
           </button>
         </div>
 
-        <div class="space-y-2.5 text-sm font-light text-[#6B645C]">
-          <p><span class="text-[#161412]">Owner / Titular:</span> {{ RESTAURANT_INFO.imprint.owner }}</p>
-          <p><span class="text-[#161412]">NIF / Tax ID:</span> {{ RESTAURANT_INFO.imprint.taxId }}</p>
-          <p><span class="text-[#161412]">Address:</span> {{ RESTAURANT_INFO.imprint.address }}</p>
-          <p><span class="text-[#161412]">Phone:</span> {{ RESTAURANT_INFO.imprint.phone }}</p>
-          <p><span class="text-[#161412]">Email:</span> {{ RESTAURANT_INFO.imprint.email }}</p>
-        </div>
+        <dl class="divide-y divide-[#161412]/10 border-y border-[#161412]/10 text-sm font-light">
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">First name</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.firstName }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">Last name</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.lastName }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">Street address</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.streetAddress }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">Postcode</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.postcode }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">City</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.city }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">Phone</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.phone }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">Email</dt>
+            <dd class="text-[#161412] text-right break-all">{{ RESTAURANT_INFO.imprint.email }}</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-6">
+            <dt class="text-[#6B645C]">NIF / Tax ID</dt>
+            <dd class="text-[#161412] text-right">{{ RESTAURANT_INFO.imprint.taxId }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </footer>
