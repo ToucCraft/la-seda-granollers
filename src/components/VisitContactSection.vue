@@ -93,7 +93,7 @@
             title="La Seda Granollers location map"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            class="w-full h-[380px] sm:h-[440px] border border-[#161412]/12 grayscale contrast-[1.04] hover:grayscale-0 transition-all duration-700 bg-[#EDEAE2] rounded-none"
+            class="w-full h-[380px] sm:h-[440px] border border-[#161412]/12 bg-[#EDEAE2] rounded-none"
           ></iframe>
           <a
             :href="RESTAURANT_INFO.mapsUrl"
