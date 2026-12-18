@@ -35,9 +35,9 @@
 
         <div class="lg:col-span-4 space-y-10">
           <img
-            src="/images/dessert-craft.jpg"
-            alt="Artisan dessert and evening cocktail"
-            class="w-full aspect-[4/3] object-cover bg-[#1B1917] rounded-none"
+            src="/images/dish-burrata-boniato.jpg"
+            alt="Moniato al forn amb burrata i avellanes en La Seda Granollers"
+            class="w-full aspect-[4/3] object-cover object-center bg-[#1B1917] rounded-none"
           />
 
           <div class="divide-y divide-[#F6F4EF]/12 border-t border-b border-[#F6F4EF]/12">

@@ -29,24 +29,24 @@
         <div class="lg:col-span-7 space-y-12">
           <figure>
             <img
-              src="/images/dish-tuna-ceviche.jpg"
-              alt="Bluefin tuna and ají amarillo ceviche at La Seda"
-              class="w-full aspect-[4/3] object-cover bg-[#EDEAE2] rounded-none"
+              src="/images/dish-pulpo.jpg"
+              alt="Pop a la brasa amb parmentier de patata en La Seda Granollers"
+              class="w-full aspect-[4/3] object-cover object-center bg-[#EDEAE2] rounded-none"
             />
             <figcaption class="mt-3 flex justify-between text-[11px] uppercase tracking-[0.18em] text-[#6B645C]">
-              <span>01 — Raw Bar &amp; Ceviche</span>
+              <span>01 — Pop a la Brasa</span>
               <span>Granollers</span>
             </figcaption>
           </figure>
 
           <figure class="sm:w-4/5 sm:ml-auto">
             <img
-              src="/images/dish-fusion-table.jpg"
-              alt="Shared plates at La Seda Granollers"
-              class="w-full aspect-[16/10] object-cover bg-[#EDEAE2] rounded-none"
+              src="/images/dish-burrata-salad.jpg"
+              alt="Tomàquets i burrata cremosa en La Seda Granollers"
+              class="w-full aspect-[4/3] object-cover object-center bg-[#EDEAE2] rounded-none"
             />
             <figcaption class="mt-3 flex justify-between text-[11px] uppercase tracking-[0.18em] text-[#6B645C]">
-              <span>02 — Mesa &amp; Tempura</span>
+              <span>02 — Burrata &amp; Temporada</span>
               <span>Seasonal Harvest</span>
             </figcaption>
           </figure>
